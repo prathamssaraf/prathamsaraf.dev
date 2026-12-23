@@ -1,0 +1,28 @@
+/* The choice between the three versions of the site: on the first screen, opposite the "01" label, and in the footer. */
+
+.hello-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 10px; position: relative; z-index: 2; }
+
+.versions { display: inline-flex; border: 1px solid var(--fg); background: var(--bg); }
+.versions a {
+  padding: 9px 11px;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--fg);
+}
+.versions a + a { border-left: 1px solid var(--fg); }
+.versions a[href]:hover { text-decoration: underline; text-underline-offset: .3em; }
+.versions a[aria-current] { background: var(--fg); color: var(--bg); }
+
+.site-foot { align-items: center; }
+.site-foot .named { flex-basis: 100%; margin-top: 10px; text-align: center; }
+
+/* The Soxton points run under both the text and the logo tile. */
+.tl-item--mark > .bullets { grid-column: 1 / -1; }
+
+@media (max-width: 879px) { .versions a { padding: 12px 9px; } .site-foot .named { text-align: left; } }     /* easier to tap */
+@media (max-width: 383px) { .hello-top .versions a { padding-inline: 5px; } }          /* label and choice on one line, so that the big name stays in view */
+@media (max-width: 359px) { .hello-top .kicker { display: none; } .hello-top .versions a { padding-inline: 9px; } }
+@media print { .versions, .named { display: none; } }

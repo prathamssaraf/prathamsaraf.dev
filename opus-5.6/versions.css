@@ -1,0 +1,56 @@
+/* The choice between the three versions of the site: beside the name, on a phone behind a button. And in the title block at the end, where a drawing states its version. */
+
+.bar .versions { display: flex; justify-content: flex-start; gap: 1.7em; position: static; inset: auto; width: auto; height: auto; margin: 0 0 0 3em; padding: 0; border: 0; background: none; color: inherit; overflow: visible; }
+.bar .which { display: none; }
+
+/* the current one is selected, like the boxes on the sheet */
+.versions a[aria-current] { --d: 5px; position: relative; text-decoration: none; }
+.versions a[aria-current]::before { content: ""; position: absolute; inset: .42em -.6em; border: 1px solid currentColor; }
+.versions a[aria-current]::after {
+  content: ""; position: absolute; inset: calc(.42em - 2px) calc(-.6em - 2px);
+  background: conic-gradient(currentColor 0 0) 0 0, conic-gradient(currentColor 0 0) 100% 0, conic-gradient(currentColor 0 0) 0 100%, conic-gradient(currentColor 0 0) 100% 100%; background-size: var(--d) var(--d); background-repeat: no-repeat;
+}
+
+.block .version { grid-column: span 6; flex-direction: column; justify-content: space-between; padding: calc(.32 * var(--q)) calc(.4 * var(--q)); }
+.block .version a { display: inline; flex: none; padding: 0; font-size: var(--small); }
+.block .version a[href] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.block .version .three a { padding-block: 12px; margin-block: -12px; }                               /* easier to tap */
+.block .version a[href]:hover { text-decoration-color: currentColor; }
+.block .version .three { display: flex; justify-content: space-between; max-width: 15em; }
+/* what the names mean: on the line under the title block */
+.named { position: absolute; right: var(--m); bottom: 0; display: flex; align-items: center; height: calc(var(--q) - var(--tight, 0px) / 4); margin: 0; font-size: var(--small); }
+.block .where { grid-column: span 3; flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+.block .copy { display: none; }
+@media (max-width: 1299.98px) { .block .where .year { display: none; } }
+
+@media (max-width: 999.98px) {
+  .bar .which { display: block; justify-self: start; margin: 0 0 0 1.1em; padding: .74em 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; transition: color .09s linear; }
+  .bar .which::after { content: ""; display: inline-block; width: .38em; height: .38em; margin-left: .5em; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-.2em) rotate(45deg); }
+  .bar .versions { display: none; }
+  .bar .versions:popover-open { display: block; position: absolute; top: calc(var(--q) + 1.35em); left: calc(var(--m) + 90px); width: 11em; margin: 0; border: 1px solid var(--ink); background: #fff; font-size: 15px; }
+  .bar.float .versions:popover-open { position: fixed; top: calc(var(--bar) - var(--l)); }          /* right under the bar, sharing its line */
+  .bar .versions:popover-open a { display: block; padding: .85em 1.1em; color: #000; }
+  .bar .versions:popover-open a + a { border-top: 1px solid var(--ink); }
+  .bar .versions:popover-open a[aria-current]::before { inset: 50% 1.1em auto auto; width: 7px; height: 7px; margin-top: -3.5px; border: 0; background: var(--ink); }
+  .bar .versions:popover-open a[aria-current]::after { content: none; }
+  @supports not selector(:popover-open) { .bar .which, .bar .versions { display: none; } }          /* older browsers: the choice at the end of the page remains */
+
+  /* the title block has a row of its own for it */
+  .block .version { grid-column: span 12; }
+  .block .where { grid-column: span 4; flex-direction: row; align-items: flex-end; justify-content: flex-start; }
+  .block .copy { display: flex; }
+}
+
+@media (max-width: 719.98px) {
+  .bar:not(.float) .which { pointer-events: auto; }
+  .bar.float .which { display: none; }
+  .bar .versions:popover-open { top: max(44px, calc(var(--q) + 13px)); }
+  .block .where { grid-column: span 7; }
+  .block .version, .block .copy, .block .c3 { order: 1; }                                         /* after the place, which stands beside the résumé */
+}
+
+@media (max-width: 719.98px) { .named { position: static; height: auto; margin-top: calc(.6 * var(--q)); line-height: 1.4; } }
+
+@media print {
+  .bar .which, .bar .versions, .block .version, .named { display: none !important; }
+}

@@ -12,5 +12,7 @@
   window.posthog.init('phc_BwVfojawnZiEQ3rqMxFnFtMdX9hxDmhLTKQgZqQR2tFq', {
     api_host: 'https://us.i.posthog.com',
     person_profiles: 'identified_only',
+    // Opus 5.6 is drawn on canvases, which a replay can't show.
+    disable_session_recording: location.pathname.indexOf('/opus-5.6/') === 0,
   });
 })();

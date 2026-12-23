@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" id="top" data-plays="camera typewriter drafting stopwatch valve city arena parachute passport plate server phone mouse sieve embosser">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pratham Saraf (Opus 5.6)</title>
+<meta name="description" content="Founding engineer at Soxton AI in New York. I build models that see, and make them run on real hardware.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pratham Saraf">
+<meta property="og:title" content="Pratham Saraf">
+<meta property="og:description" content="Founding engineer at Soxton AI in New York. I build models that see, and make them run on real hardware.">
+<link rel="canonical" href="https://prathamsaraf.dev/opus-5.6/">
+<meta property="og:url" content="https://prathamsaraf.dev/opus-5.6/">
+<meta property="og:image" content="https://prathamsaraf.dev/opus-5.6/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An ink drawing of a VR headset taken apart, with one lens shown as real glass and metal, next to the name Pratham Saraf">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfdff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 6h20v20H6z' fill='%23ff9a5e' stroke='%232018a8' stroke-width='2'/%3E%3Cpath d='M1 1h10v10H1zM21 1h10v10H21zM1 21h10v10H1zM21 21h10v10H21z' fill='%232018a8'/%3E%3C/svg%3E">
+<script>
+  // Decided before the first paint, so nothing flashes or jumps:
+  (function (d) {
+    d.style.overflowY = 'scroll'; d.style.setProperty('--vw', d.clientWidth + 'px');       // the width that a scrollbar leaves
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.IntersectionObserver) d.className = 'js film live'; else d.className = 'live';       // "js" hides the drawings until each one draws itself
+    d.classList.add('wait'); window.face = function () { d.classList.remove('wait'); }; setTimeout(face, 700);             // the big name waits for its typeface, but not for long
+  })(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" media="print" onload="this.media='all'; requestAnimationFrame(function () { document.fonts.load('500 1em Host Grotesk').then(face, face); })" onerror="face()">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="opening.css">
+<link rel="stylesheet" href="versions.css">
+<script src="js/scene.js" defer onerror="document.documentElement.classList.remove('film', 'live')"></script>
+<script src="js/tiles.js" defer></script>
+<script src="js/fovea.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/plots.js" defer></script>
+<script src="js/site.js" defer onerror="document.documentElement.className = ''"></script>
+<script src="../assets/js/count.js" defer></script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="me" href="#top">Pratham Saraf</a>
+  <button class="which" type="button" popovertarget="versions" aria-label="Version: Opus 5.6. Choose another one">Opus 5.6</button>
+  <nav class="versions" id="versions" popover aria-label="Versions of this site"><a href="../">TL;DR</a> <a href="../opus-5.5/">Opus 5.5</a> <a aria-current="page">Opus 5.6</a></nav>
+  <nav aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#paper">Research</a>
+    <a href="#projects">Projects</a>
+    <a href="#toolkit">Skills</a>
+    <a href="../pratham_resume_oct_new.pdf">Résumé</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- The opening: a film that hands over to a live picture (js/scene.js). The sheet with everything else slides over it. -->
+<div class="opening">
+<div class="scene">
+  <div class="stage" role="img" aria-label="A virtual reality headset taken apart, its layers floating above a sheet of graph paper: face cushion, two lenses, screens, mainboard, cameras and front shell. It is an engineering drawing that turns into the real object where you look.">
+    <div class="frame"><img src="media/opening/rest_ink.jpg" alt="" loading="lazy" decoding="async"></div>
+    <canvas></canvas>
+  </div>
+
+  <p class="cue" aria-hidden="true"><span>I build models</span> <span>that see</span></p>
+  <p class="cue on-dark" aria-hidden="true"><span>Built to run</span> <span>on real hardware</span></p>
+
+  <div class="controls" hidden>
+    <button type="button" class="replay" aria-label="Replay the opening">Replay</button>
+    <button type="button" class="toggle" aria-label="Pause the motion">Pause</button>
+  </div>
+
+  <div class="text">
+    <h1><span>Pratham</span> <span>Saraf</span></h1>
+    <p class="lead">Founding engineer at Soxton AI in <span class="keep">New York.</span></p>
+    <p class="links"><a href="mailto:prathamssaraf@gmail.com">Email</a> <a href="https://github.com/prathamssaraf">GitHub</a> <a href="https://www.linkedin.com/in/prathamssaraf/">LinkedIn</a> <a href="../pratham_resume_oct_new.pdf">Résumé</a></p>
+    <p class="hint"><span class="mouse">Move your cursor.</span><span class="touch">Touch the headset.</span> Only the spot you look at is rendered in full, the idea <a href="#paper">our SIGGRAPH 2026 paper</a> builds on.</p>
+  </div>
+</div>
+</div>
+
+<!-- How a section is built. Every idea is an .item, always in this order, so that it reads the same with and without styles:
+     .who    its name, then role and dates
+     .pic    its frame: a .box with a drawing (.ink). --dw and --dh are the drawing's size on the paper in centimetres, --pl --pt --pr --pb how far its moving parts reach over its edges
+     .what   the words
+     On a desktop the words stand on the left and the frame on the right, everywhere at the same places (site.css); on a phone they follow each other.
+     .hold   a block of a section whose items take turns while the screen stays (site.js). A .mark is the place a link to an item leads to. -->
+<main>
+
+<section class="about" id="about">
+  <h2>I build models that see</h2>
+  <div class="item">
+    <div class="who"><p class="lead">Computer vision, deep learning and VR, built to run on real hardware.</p></div>
+    <div class="pic">
+      <div class="box panel portrait handles"><img class="fill" src="media/pratham.webp" width="1040" height="1170" alt="Pratham Saraf" loading="lazy"></div>
+      <div class="box tile-box yellow handles"><canvas class="tile" data-tile="contour"></canvas></div>
+    </div>
+    <div class="what">
+    <p>I’m a founding engineer at Soxton AI in New York. I have an M.S. in Computer Science from New York University, where I was a teaching assistant for Deep Learning, a Numerical Computing tutor at Courant and a research assistant in AI and neuroscience.</p>
+    <p>At NYU, my research covered VR rendering with Prof. Sun, forensic face comparison with Prof. Banerjee and computer vision for neuroscience with Prof. Froemke. Our paper on dichoptic foveation is published at ACM SIGGRAPH 2026.</p>
+    <p>I also serve on <a href="#committees">program committees and as a reviewer</a>, for ACM ETRA, <span class="nb">IEEE T-BIOM</span>, CGI and IEEE VR workshops.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+<div class="hold">
+  <div class="head">
+    <h2>Work</h2>
+    <nav class="index" aria-label="Jobs"><a href="#soxton">Soxton AI</a> <a href="#hpe">Hewlett Packard Enterprise</a> <a href="#ongc">ONGC</a> <a href="#onfees">OnFees</a></nav>
+  </div>
+
+  <span class="mark" id="soxton"></span>
+  <article class="item">
+    <div class="who"><p class="count">1 of 4</p><h3>Soxton AI</h3><p class="role">Founding engineer, New York. <span class="nb">September 2026 to present.</span></p></div>
+    <div class="pic" style="--dw:15.6;--dh:13;--pl:1.3;--pt:.9;--pr:2.8;--pb:.9"><div class="box panel handles"><div class="ink"><img src="media/draw/embosser.webp" width="1248" height="1040" alt="A hand-operated seal press seen from above, gripping the edge of a certificate with an ornamental border. The sheet carries a round seal with two orange ribbons; a fountain pen lies open beside it." loading="lazy"></div></div></div>
+    <div class="what"><ul class="points">
+      <li>Helped build legal workflows for contracts, trademarks, tax filings and company formation, on a platform serving 1,000+ companies.</li>
+      <li>Launched, with the team, an MCP server that brings company filings and custom website policies into ChatGPT and Claude.</li>
+      <li>Expanded partnerships through a <span class="nb">white-label</span> API that lets other companies offer incorporation and contracts in their own products.</li>
+      <li>Driving security and SOC 2 readiness in a team of two, for a platform holding founders’ legal and tax records.</li>
+    </ul></div>
+  </article>
+  <span class="mark" id="hpe"></span>
+  <article class="item">
+    <div class="who"><p class="count">2 of 4</p><h3>Hewlett Packard Enterprise</h3><p class="role">Data science intern, Mumbai. <span class="nb">July 2023 to June 2024.</span></p></div>
+    <div class="pic" style="--dw:36.4;--dh:10.4;--pl:1.3;--pr:1.6"><div class="box panel handles"><div class="ink"><img src="media/draw/server.webp" width="2912" height="832" alt="An open rack server seen from above, with its row of drives, its fans, two processors under finned heat sinks between banks of memory, and two power supplies." loading="lazy"></div></div></div>
+    <div class="what"><ul class="points">
+    <li>Built Aadhaar (Indian national ID) masking for a large insurer with a YOLO computer vision model, reaching 98% accuracy in testing.</li>
+    <li>Predicted server faults early from logs and live metrics across 100+ servers, with Isolation Forest, Prometheus, Loki and Grafana.</li>
+    <li>Helped set up and tune MicroStrategy analytics dashboards.</li>
+    <li>Moved data into Dremio with automated pipelines.</li>
+  </ul></div>
+  </article>
+  <span class="mark" id="ongc"></span>
+  <article class="item">
+    <div class="who"><p class="count">3 of 4</p><h3>ONGC</h3><p class="role">Project intern, Oil and Natural Gas Corporation, Mumbai. <span class="nb">June to July 2023.</span></p></div>
+    <div class="pic" style="--dw:20.8;--dh:10.4"><div class="box panel handles"><div class="ink"><img src="media/draw/valve.webp" width="1664" height="832" alt="A gate valve with a large handwheel in a run of steel pipe, seen from above, with a pressure gauge and a vibration sensor whose orange cable runs to a small data logger." loading="lazy"></div></div></div>
+    <div class="what"><ul class="points">
+      <li>Built a predictive maintenance model on sensor data (Random Forest, XGBoost), with the electronics team.</li>
+      <li>Built a live view of the sensor data.</li>
+    </ul></div>
+  </article>
+  <span class="mark" id="onfees"></span>
+  <article class="item">
+    <div class="who"><p class="count">4 of 4</p><h3>OnFees</h3><p class="role">App development intern, Mumbai. <span class="nb">January to February 2023.</span></p></div>
+    <div class="pic" style="--dw:7.8;--dh:13"><div class="box panel handles"><div class="ink"><img src="media/draw/phone.webp" width="624" height="1040" alt="A smartphone seen from above, its screen showing a news feed and an open chat, with a charging cable leaving at the bottom." loading="lazy"></div></div></div>
+    <div class="what"><ul class="points">
+      <li>Added a news feed and chat to the mobile app.</li>
+      <li>Contributed to 10 feature updates in the EdFly app with a team of 15.</li>
+    </ul></div>
+  </article>
+</div>
+</section>
+
+<section class="pub" id="paper">
+  <h2>Published at SIGGRAPH</h2>
+  <article class="item">
+    <div class="who"><h3>Dichoptic Foveation</h3><p class="role"><a href="https://arxiv.org/abs/2609.16385">ACM SIGGRAPH 2026 technical paper</a>, by six authors. Research with Prof. Qi Sun, NYU Immersive Computing Lab.</p></div>
+    <div class="pic"><div class="box panel film handles"><img class="fill" src="media/explode.webp" width="900" height="800" alt="The headset taken apart: face cushion, lenses, screens, mainboard, camera frame and front shell float above each other." loading="lazy" data-film="media/explode-loop.mp4" data-small="media/explode-loop-small.mp4" data-first="media/explode-first.webp"></div></div>
+    <div class="what"><p>A rendering technique for VR: blur one eye, sharpen the other, and the picture still looks sharp. Our 2AFC perception studies show potential for about 50% less compute than standard foveated rendering, at similar perceived quality. We built it in Unity (C#) and ran it on a Meta Quest Pro.</p><ul class="facts">
+    <li><strong>~50%</strong> potential compute savings</li>
+    <li><strong>31</strong> participants in the main study</li>
+    <li><strong>12,989</strong> trials</li>
+  </ul></div>
+  </article>
+  <div class="item eyes">
+    <div class="what"><p class="caption">Dichoptic means each eye gets its own picture. <span class="mouse">Move your cursor to move the gaze.</span><span class="touch">Touch a screen to move the gaze.</span></p></div>
+    <div class="pic" style="--dw:36.4;--dh:16"><div class="box panel ruled handles"><div class="ink"><img src="media/draw/screens.webp" width="2912" height="1280" alt="The two display modules of the headset seen from above, joined by a bridge that carries the motion sensor." loading="lazy"><div class="fovea" data-fovea></div></div></div></div>
+  </div>
+  <p class="also">In the same lab I compared published Gaussian splatting methods on quality and render time, and tested color as a depth cue in VR.</p>
+</section>
+
+<section id="research" data-menu="paper">
+  <h2>Research at NYU</h2>
+  <article class="item">
+    <div class="who"><h3>Forensic AI</h3><p class="role">Prof. Sudipta Banerjee, NYU. <span class="nb">July 2025 to 2026.</span></p></div>
+    <div class="pic" style="--dw:15.6;--dh:15.6;--pl:1.5;--pt:1.5;--pr:1.5;--pb:1.5"><div class="box panel handles"><div class="ink"><img src="media/draw/passport.webp" width="1248" height="1248" alt="An open passport under a desk loupe. The portrait on its photo page is drawn in fine contour lines and melts two different faces into one, with nineteen small orange markers on its features." loading="lazy"></div></div></div>
+    <div class="what"><p>Ran a 72B vision-language model <span class="nb">(Qwen2.5-VL)</span> on NYU’s computing cluster to compare faces across the 19 forensic features of the FISWG framework, evaluated on the LFW benchmark. I also explored distilling it into lightweight 7B models.</p><p class="tools">PyTorch, Qwen2.5-VL, Molmo 2, Hugging Face</p></div>
+  </article>
+  <article class="item">
+    <div class="who"><h3>Computational neuroscience</h3><p class="role">Prof. Robert Froemke, <span class="nb">NYU Langone Health.</span> <span class="nb">July 2025 to 2026.</span></p></div>
+    <div class="pic" style="--dw:15.6;--dh:15.6"><div class="box panel handles"><div class="ink"><img src="media/draw/arena.webp" width="1248" height="1248" alt="A square open-field box seen from above. A small laboratory mouse walks inside, and a long orange line shows the way it came, densest along the walls and in the corners." loading="lazy"></div></div></div>
+    <div class="what"><p>Measured the social behavior of mice from video with computer vision. I also worked on a vision model that traces how mice move, for behavioral mapping in neural circuit studies.</p><p class="tools">TensorFlow, OpenCV</p></div>
+  </article>
+</section>
+
+<section id="committees" data-menu="paper">
+  <h2>Program committees and reviewing</h2>
+  <div class="lines">
+    <p><strong>ACM ETRA 2027:</strong> program committee, short papers on eye tracking.</p>
+    <p><strong>IEEE T-BIOM:</strong> reviewer, journal papers on biometrics.</p>
+    <p><strong>CGI 2027:</strong> reviewer, papers on computer graphics.</p>
+    <p><strong>XRMemory at IEEE VR 2027:</strong> program committee, workshop papers on memory in XR.</p>
+    <p><strong>WISP at IEEE VR 2027:</strong> program committee, workshop papers on cybersickness.</p>
+    <p><strong>WIDgiT at IEEE VR 2027:</strong> program committee, workshop papers on digital twins.</p>
+  </div>
+  <div class="tiles"><div class="box tile-box pale handles"><canvas class="tile" data-tile="foveate"></canvas></div><div class="box tile-box white handles"><canvas class="tile" data-tile="morph"></canvas></div></div>
+</section>
+
+<section class="built" id="projects">
+<div class="hold">
+  <div class="head">
+    <h2>Things I’ve built</h2>
+    <nav class="index" aria-label="Projects"><a href="#resumatic">resumatic</a> <a href="#parachute">Parachute</a> <a href="#guardnet">GuardNet</a> <a href="#nyc-urban-rhythm">NYC Urban Rhythm</a> <a href="#poi-deck">POI Deck</a> <a href="#wholesight">WholeSight</a> <a href="#mouseshare">MouseShare</a></nav>
+  </div>
+
+  <span class="mark" id="resumatic"></span>
+  <article class="item project">
+    <div class="who"><p class="count">1 of 7</p><h3>resumatic</h3></div>
+    <div class="pic" style="--dw:15.6;--dh:15.6;--pl:2.2;--pt:2.6;--pr:2.9;--pb:.5"><div class="box panel handles"><div class="ink"><img src="media/draw/typewriter.webp" width="1248" height="1248" alt="A portable typewriter seen from above, a finished one-page résumé standing in its carriage and two more lying behind it." loading="lazy"></div><a class="cover" href="https://github.com/prathamssaraf/resumatic" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>Looks for jobs while you sleep. It scrapes listings, scores the fit, writes a tailored <span class="nb">one-page</span> LaTeX résumé and emails the top matches.</p><p class="tools">Python, LaTeX</p><p><a href="https://github.com/prathamssaraf/resumatic" aria-label="Source on GitHub: resumatic">Source on GitHub</a></p></div>
+  </article>
+  <span class="mark" id="parachute"></span>
+  <article class="item project">
+    <div class="who"><p class="count">2 of 7</p><h3>Parachute</h3></div>
+    <div class="pic" style="--dw:10.4;--dh:15.6;--pl:1.6;--pt:1.4;--pr:1.6;--pb:1"><div class="box panel handles"><div class="ink"><img src="media/draw/parachute.webp" width="832" height="1248" alt="A round parachute stretched out for packing, seen from above: orange and pale panels at the top, all lines running down to an open harness container." loading="lazy"></div><a class="cover" href="https://github.com/prathamssaraf/Parachute" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>A cloud coding workspace where every developer brings their own AI agent. An orchestrator prevents conflicts, manages file locks and routes agents to work that doesn’t overlap. Built with a team at YHack 2026.</p><p class="tools">Monaco Editor, Yjs, xterm.js</p><p><a href="https://github.com/prathamssaraf/Parachute" aria-label="Source on GitHub: Parachute">Source on GitHub</a></p></div>
+  </article>
+  <span class="mark" id="guardnet"></span>
+  <article class="item project">
+    <div class="who"><p class="count">3 of 7</p><h3>GuardNet</h3></div>
+    <div class="pic" style="--dw:10.4;--dh:15.6;--pl:1.1;--pt:2.4;--pr:1.1;--pb:1.1"><div class="box panel handles"><div class="ink"><img src="media/draw/sieve.webp" width="832" height="1248" alt="A round wire sieve seen from above: spiky orange grains are caught in the mesh, small pale grains have passed through and lie around it." loading="lazy"></div><a class="cover" href="https://github.com/prathamssaraf/guardnet" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>DNS filtering that blocks malware, phishing and ads. A caching resolver in Go answers in under 15&nbsp;ms.</p><p class="tools">Go, Python</p><p><a href="https://github.com/prathamssaraf/guardnet" aria-label="Source on GitHub: GuardNet">Source on GitHub</a></p></div>
+  </article>
+  <span class="mark" id="nyc-urban-rhythm"></span>
+  <article class="item project">
+    <div class="who"><p class="count">4 of 7</p><h3>NYC Urban Rhythm</h3></div>
+    <div class="pic" style="--dw:15.6;--dh:15.6"><div class="box panel handles"><div class="ink"><img src="media/draw/city.webp" width="1248" height="1248" alt="An architect’s model of a few Manhattan blocks seen from above, with towers, a small park and one yellow taxi." loading="lazy"></div><a class="cover" href="https://github.com/prathamssaraf/NYC-Urban-Rhythm" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>Weather, taxi pickups, subway ridership, 311 requests and events, in one interactive view of how they move together across the boroughs.</p><p class="tools">NYC public data</p><p><a href="https://github.com/prathamssaraf/NYC-Urban-Rhythm" aria-label="Source on GitHub: NYC Urban Rhythm">Source on GitHub</a></p></div>
+  </article>
+  <span class="mark" id="poi-deck"></span>
+  <article class="item project">
+    <div class="who"><p class="count">5 of 7</p><h3>POI Deck</h3></div>
+    <div class="pic" style="--dw:20.8;--dh:10.4"><div class="box panel handles"><div class="ink"><img src="media/draw/camera.webp" width="1664" height="832" alt="Two traffic cameras on a mast arm over a street, seen from above. Their fields of view cross on one car, and an orange frame marks it." loading="lazy"></div><a class="cover" href="https://github.com/prathamssaraf/poi-deck" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>Scans live feeds from 900+ <span class="nb">New York</span> traffic cameras with a vision-language model, entirely on one local machine. First place at the NYC Spark Hack 2026.</p><p class="tools">NVIDIA NIM, RAPIDS, Qwen VL</p><p><a href="https://github.com/prathamssaraf/poi-deck" aria-label="Source on GitHub: POI Deck">Source on GitHub</a></p></div>
+  </article>
+  <span class="mark" id="wholesight"></span>
+  <article class="item project">
+    <div class="who"><p class="count">6 of 7</p><h3>WholeSight</h3></div>
+    <div class="pic" style="--dw:13;--dh:13"><div class="box panel handles"><div class="ink"><img src="media/draw/plate.webp" width="1040" height="1040" alt="A plate of salmon, avocado, egg, broccoli and rice seen from above, with orange frames around three of the foods, as if an app had just recognized them." loading="lazy"></div><a class="cover" href="https://github.com/prathamssaraf/WholeSight" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>A nutrition assistant that recognizes food. Log a meal by camera, barcode, voice or text.</p><p class="tools">Firebase, BLoC</p><p><a href="https://github.com/prathamssaraf/WholeSight" aria-label="Source on GitHub: WholeSight">Source on GitHub</a></p></div>
+  </article>
+  <span class="mark" id="mouseshare"></span>
+  <article class="item project">
+    <div class="who"><p class="count">7 of 7</p><h3>MouseShare</h3></div>
+    <div class="pic" style="--dw:23.4;--dh:13;--pl:.4;--pr:3.4"><div class="box panel handles"><div class="ink"><img src="media/draw/mouse.webp" width="1872" height="1040" alt="A computer mouse seen from above. Its cable runs in one long curve and splits into two, ending in a USB-A plug and a USB-C plug." loading="lazy"><div class="box blue handles screen-a" data-plot="upper"></div><div class="box fine handles screen-b" data-plot="lower"></div></div><a class="cover" href="https://github.com/prathamssaraf/mouseshare" tabindex="-1" aria-hidden="true"></a></div></div>
+    <div class="what"><p>One mouse, keyboard and clipboard shared between a Mac and a Windows PC over the local network, and files too. Open source and <span class="nb">TLS-encrypted</span>, with no accounts and no cloud relay.</p><p class="tools">Python</p><p><a href="https://github.com/prathamssaraf/mouseshare" aria-label="Source on GitHub: MouseShare">Source on GitHub</a></p></div>
+  </article>
+</div>
+  <div class="more">
+    <p class="cat-item"><strong>Also: <span class="cat-name">Attention-Enhanced ResNet</span>.</strong> An image classifier with 95.30% validation accuracy on <span class="nb">CIFAR-10</span> and 4.9M parameters, in PyTorch. <a href="https://github.com/prathamssaraf/Attention-Enhanced-ResNet-for-CIFAR-10-Classification" aria-label="Source on GitHub: Attention-Enhanced ResNet">Source on GitHub</a></p>
+    <p class="cat-item"><strong>And: <span class="cat-name">Mice Video Compressor</span>.</strong> GPU motion detection and NVENC encoding, with three profiles expected to save 40 to 85% of file size. <a href="https://github.com/prathamssaraf/mice-video-compressor" aria-label="Source on GitHub: Mice Video Compressor">Source on GitHub</a></p>
+  </div>
+</section>
+
+<section class="wins" id="wins" data-menu="projects">
+  <h2>Three wins in 2026</h2>
+  <div class="item">
+    <div class="who"><div class="win"><h3>NYC Spark Hack</h3><p class="role">First place. NVIDIA, Antler and Acer.</p><p>Person of Interest analyzes live feeds from New York’s 900+ public traffic cameras with a vision-language model to detect dangerous activity. It runs fully on an Acer Veriton GN100. We won that workstation and an invitation to present at the NVIDIA AI LinkedIn Live showcase.</p></div></div>
+    <div class="pic" style="--dw:20.8;--dh:15.6;--pl:.4;--pt:.3;--pr:.9;--pb:.4"><div class="box panel handles"><div class="ink"><img src="media/draw/stopwatch.webp" width="1664" height="1248" alt="A mechanical stopwatch on its cord, seen from above, with three round medals on folded ribbons beside it." loading="lazy"></div></div></div>
+    <div class="what"><div class="win"><h3>GIDE Hackathon at a16z NYC Tech Week</h3><p class="role">Winner, June 2026.</p><p>An in-person hackathon with 50 people. I built with a locally run Qwen Coder 4B model and demoed it live to the judges.</p></div><div class="win"><h3>NYC Running Hackathon</h3><p class="role">First place, Betaworks, May 2026.</p><p>Best project built with chat.dev, a platform for programming from your phone. The event opened with a 5K run.</p></div></div>
+  </div>
+  <p class="also">Also: Mentor at the IEEE India Council Hackathon 2023, guiding 10+ participants in app development.</p>
+</section>
+
+<section class="parts" id="toolkit">
+  <h2>The toolkit</h2>
+  <div class="list handles">
+    <table>
+      <tr><th scope="row">Programming languages</th><td>Python, C++, Java, JavaScript, Dart, SQL</td></tr>
+      <tr><th scope="row">Databases</th><td>PostgreSQL, MySQL, SQLite, MongoDB</td></tr>
+      <tr><th scope="row">Frameworks</th><td>TensorFlow, PyTorch, Hugging Face, Flask, React, Flutter, Hadoop</td></tr>
+      <tr><th scope="row">Cloud and DevOps</th><td>AWS (EC2, S3, Lambda), Docker, Kubernetes, Git, CI/CD</td></tr>
+      <tr><th scope="row">AI and ML</th><td>YOLO, OpenCV, Transformers, CLIP, Gemini API, model training and deployment</td></tr>
+      <tr><th scope="row">Tools and platforms</th><td>Firebase, MicroStrategy, Linux, VS Code, Prometheus, Grafana</td></tr>
+    </table>
+  </div>
+  <div class="tiles"><div class="box tile-box orange handles"><canvas class="tile" data-tile="weave"></canvas></div><div class="box tile-box blue-tile handles"><canvas class="tile" data-tile="rack"></canvas></div></div>
+</section>
+
+<section class="school" id="education" data-menu="toolkit">
+  <h2>Education</h2>
+  <div class="cols">
+    <div>
+      <p><strong>New York University<span class="dot">.</span></strong> M.S. in Computer Science, May 2026. <span class="nb">GPA 3.83 of 4.0.</span> <a href="../records/nyu_transcript.pdf" rel="nofollow" aria-label="Transcript, New York University">Transcript</a></p>
+      <p class="tools">Big Data, Artificial Intelligence, Deep Learning, Open Source Development, Information Visualization, Design and Analysis of Algorithms</p>
+    </div>
+    <div>
+      <p><strong>Manipal University Jaipur<span class="dot">.</span></strong> B.Tech in Data Science Engineering, July 2024. <span class="nb">CGPA 8.90 of 10,</span> with distinction and the Dean’s List Excellence in Academics Award. <a href="../records/manipal_transcript.pdf" rel="nofollow" aria-label="Transcript, Manipal University Jaipur">Transcript</a></p>
+      <p class="tools">Data Structures, OOPS, Computer Networks, OS, Machine Learning, NLP, Artificial Intelligence, Big Data Analytics</p>
+    </div>
+    <div><h3>Teaching</h3>
+    <p>Teaching assistant, Deep Learning, New York University. Coursework, assignments and lab sessions for 120+ graduate students.</p>
+    <p>Tutor, Numerical Computing, Courant Institute of Mathematical Sciences.</p></div>
+  </div>
+</section>
+
+<section class="talk" id="contact">
+  <h2>Let’s talk</h2>
+  <p class="lead">Research, AI engineering, or a good idea worth building. I’m always happy to connect.</p>
+  <div class="set">
+    <div class="box panel drafting handles from-br"><div class="ink" style="--dw:20.8;--dh:13"><img src="media/draw/drafting.webp" width="1664" height="1040" alt="Drafting tools just put down on the paper: a bow compass at the end of its arc, a clear set square, a triangular scale ruler, a technical pen and an eraser." loading="lazy"></div></div>
+    <div class="box tile-box yellow handles from-bl"><canvas class="tile" data-tile="spiral"></canvas></div>
+  </div>
+  <div class="block handles">
+    <ul>
+      <li class="c12"><a href="mailto:prathamssaraf@gmail.com"><span>Email</span> <b>prathamssaraf@gmail.com</b></a></li>
+      <li class="c6"><a href="https://www.linkedin.com/in/prathamssaraf/"><span>LinkedIn</span> <b>in/prathamssaraf</b></a></li>
+      <li class="c6"><a href="https://github.com/prathamssaraf"><span>GitHub</span> <b>@prathamssaraf</b></a></li>
+      <li class="c4"><a href="https://x.com/prathamssaraf"><span>X</span> <b>@prathamssaraf</b></a></li>
+      <li class="c4"><a href="https://leetcode.com/prathamssaraf/"><span>LeetCode</span> <b>prathamssaraf</b></a></li>
+      <li class="c4"><a href="../pratham_resume_oct_new.pdf"><span>Résumé</span> <b>PDF</b></a></li>
+      <li class="c5 version"><span>Version</span> <span class="three"><a href="../">TL;DR</a> <a href="../opus-5.5/">Opus 5.5</a> <a aria-current="page">Opus 5.6</a></span></li>
+      <li class="c4 low where"><span>Brooklyn, <span class="nb">New York</span></span> <span class="year">© 2026</span></li>
+      <li class="c5 low copy">© 2026 Pratham Saraf</li>
+      <li class="c3 low"><a href="#top"><b>Back to top</b></a></li>
+    </ul>
+  </div>
+  <p class="quiet"><button type="button">Pause the drawings</button></p>
+  <p class="named">Opus 5.5 and 5.6 are named after the AI models that designed them.</p>
+</section>
+
+</main>
+<script>
+// The list of versions closes when you choose one, leave the page or scroll on.
+{
+  const list = document.getElementById('versions'); let y = 0;
+  const shut = () => { if (list.hidePopover && list.matches(':popover-open')) list.hidePopover(); };
+  list.addEventListener('beforetoggle', () => { y = scrollY; });
+  list.addEventListener('click', shut); addEventListener('pagehide', shut);
+  addEventListener('scroll', () => { if (Math.abs(scrollY - y) > 40) shut(); }, { passive: true });
+}
+</script>
+</body>
+</html>

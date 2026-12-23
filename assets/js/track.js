@@ -44,10 +44,10 @@
     if (host === 'github.com') {
       var repo = url.pathname.split('/').filter(Boolean)[1];
       if (repo) {
-        var card = a.closest('.award, .cat-item, li');
+        var card = a.closest('.award, .cat-item, .project, li');
         var title = card && card.querySelector('.award-title, .cat-name, h3');
         return ['project_click', {
-          project: title ? title.textContent.trim() : repo,
+          project: (title || a).textContent.trim() || repo, // the same name in every version of the site
           repo: repo,
           location: where,
         }];
