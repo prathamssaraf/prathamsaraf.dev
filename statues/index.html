@@ -51,7 +51,7 @@ html.amber { background: var(--amber) } .edge { display: none; position: fixed; 
 #end { color: var(--deep) } #end a:hover { color: #8c1b16 } #end .big a { width: max-content } #end a:focus-visible { outline-color: var(--deep) } #end .top { bottom: var(--m) } #end h2 { --size: min(11.4vw, 18vh); height: 100%; display: flex; flex-direction: column; justify-content: space-between } #end .big, #end .big + .big { margin-top: -.17em; margin-bottom: -.17em } .late { --paper: #f8ae3f }   /* the last scene is printed on amber */
 @media (max-width: 600px) and (min-aspect-ratio: 1001/1000) { .links nav { width: 11.5em; justify-content: start } }
 @media (max-aspect-ratio: 1/1) {
-  html { font-size: clamp(1rem, 2.3vw, 1.375rem) } p { max-width: 21.5em }
+  html { font-size: clamp(1rem, 2.3vw, 1.375rem) } p { max-width: 21.5em } @media (min-width: 600px) { :where(section:not(#research)) p { max-width: 20em } }
   h1 { --size: min(19vw, 128px, 14vh) } h2 { --size: min(17.5vw, 112px, 13vh) }
   #me img { width: min(6em, 12vh); height: min(6em, 12vh) }
   .credit { --x: min(18.5vw, 8.4vh); font-size: clamp(11px, var(--x) * .225, .8em); bottom: auto; top: calc(var(--m) + 3.15 * var(--x)); transform: translateY(-50%) } .credit p { max-width: min(23em, 100vw - 2 * var(--m) - .95 * var(--x)); line-height: 1.35 }   /* beside the short X */
@@ -63,6 +63,7 @@ html.amber { background: var(--amber) } .edge { display: none; position: fixed; 
 .votes h2 { --em: 5.74 } .votes .big:last-child { padding-bottom: .09em; margin-bottom: -.09em } .votes p { max-width: none; white-space: nowrap } .votes p a { text-decoration: none }
 @media (max-aspect-ratio: 1/1) { .votes p { font-size: clamp(13px, min((100vw - 2 * var(--m)) / 25.4, 1.66vh), 1.375rem) } .votes h2 + .clip { margin-top: .8em } .votes .clip + .clip:not(.big) { margin-top: .38em } }
 @media (max-width: 369px) { .votes .clip:not(.big) { margin-right: -1rem } } @media (max-width: 349px) { .votes p { white-space: normal } }
+@media (min-height: 500.1px) and (min-aspect-ratio: 1001/1000) { html { font-size: clamp(1rem, min(1.15vw, 2.6vh), 1.375rem) } .votes h2 { --size: min(8.4vw, 21vh, (100vh - 1.4 * var(--m) - 19.5rem) / 2.2) } }   /* a wide, low window: the type follows the height as well, and the title leaves the list its room */
 @media (max-height: 500px) and (min-aspect-ratio: 1001/1000) { .votes h2 { --size: min(8.4vw, 13vh) } .votes p { font-size: 13px; line-height: 1.33 } .votes .clip + .clip:not(.big) { margin-top: .3em } }
 @supports (height: 1svh) { @media (max-height: 500px) and (min-aspect-ratio: 1501/1000) { html:not(.plain) { font-size: min(.84375rem, 4.1svh) } h1 { --size: min(9.8vw, 21svh) } h2 { --size: min(8.4vw, 18svh) } #end h2 { --size: min(11.4vw, 18svh) } .votes h2 { --size: min(8.4vw, 13svh) } html:not(.plain) .votes p { font-size: min(13px, 3.7svh) } .credit { font-size: 10.8px } .credit nav span { white-space: nowrap } } }   /* a phone on its side, with the browser's bars showing: everything is sized by the height that stays visible */
 .rest [data-at] { transform: none !important }
@@ -141,11 +142,12 @@ html.amber { background: var(--amber) } .edge { display: none; position: fixed; 
 const html = document.documentElement, $ = document.getElementById('view'), find = s => document.querySelector(s), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 4
 // No WebGL2, or the figure did not arrive: back to the ordinary page
+const soon = q => Promise.race([q, new Promise((_, no) => setTimeout(no, 20000, Error('no answer')))])   // a script that never answers counts as missing, so that the page goes on without it
 let plain = false; const hands = new AbortController(), give = e => { plain = true; hands.abort(); html.className = 'plain'; if (e) throw e }   // hands: whatever holds the wheel, the finger and the keys lets go
 // A heavily zoomed window has no room for both the words and the picture: the ordinary page there
 const tiny = () => html.clientWidth < 440 && html.clientHeight < 320, small = tiny(); addEventListener('resize', () => { if (tiny() !== small) location.reload() }); if (small) { give(); await new Promise(() => {}) }
 const place = () => { for (const e of document.querySelectorAll('[data-part]')) { const [a, b] = PART[e.dataset.part], q = [...e.querySelectorAll('[data-at]')]; for (const x of q) { const [f, t, i = 0] = x.dataset.at.split(' ').map(Number); x.dataset.at = [a + f * (b - a), a + t * (b - a), i].map(v => +v.toFixed(4)).join(' ') } const n = q.map(x => x.dataset.at.split(' ').map(Number)); e.style.setProperty('--from', Math.min(...n.map(v => v[0])) - .1); e.style.setProperty('--to', Math.min(END, Math.max(...n.map(v => v[1])) + .12)) } }
-const [{ createStage, loadMesh, loadAside, land, unit }, { createGlide }] = await Promise.all([import('./stage.js?8'), import('./glide.js?2').catch(() => ({}))]).catch(give), st = createStage($) || give(Error('WebGL2 is not available'))
+const [{ createStage, loadMesh, loadAside, land, unit }, { createGlide }] = await soon(Promise.all([import('./stage.js?8'), soon(import('./glide.js?3')).catch(() => ({}))])).catch(give), st = createStage($) || give(Error('WebGL2 is not available'))
 // The graphics chip may drop the picture. The words go on; if it comes back the page starts again, if not it becomes the ordinary page
 let lost = 0; $.addEventListener('webglcontextlost', e => { e.preventDefault(); $.style.visibility = 'hidden'; lost = setTimeout(give, 3000) }); $.addEventListener('webglcontextrestored', () => location.reload())
 
@@ -305,7 +307,7 @@ function godsView(p, asp, time) {   // the picture from the far view to the rest
   const v = templeView(Math.min(1, p), asp, time), g = flight(p, asp), k = wide(p), t = part(p, .76, .97), [sx, sy, sr] = v.sun, o = p > 1 ? perch(asp) : g, end = (g, x) => skyline(g, mix(150, 340, k), (x - .5 - g.shift[0] / 2) * asp / g.L)
   const seat = perch(asp), [ax, ay] = land(film(seat), ROOF.slope[0], asp), [bx, by] = land(film(seat), ROOF.slope[1], asp), roof = x => mix(ay, by, (x - ax) / (bx - ax)), h = part(p, .76, .93); let r = sr, x, y   // where the sun comes to rest
   if (fit.up) { x = .3; const top = fit.low + .035; r = Math.min(.36 * asp, (roof(x) - top) / .85); y = top + r }   // it rises behind the left slope of the roof
-  else { const low = end(seat, .1); for (let i = 0; i < 4; i++) r = Math.min(sr, (low - roof((fit.m + r) / asp) - .025) / 1.7); x = (fit.m + r) / asp; y = end(o, x) - .7 * mix(sr, r, h) }   // low at the left, behind the corner of the roof and never above it
+  else { const low = end(seat, .1); for (let i = 0; i < 4; i++) r = Math.max(.02, Math.min(sr, (low - Math.max(roof((fit.m + r) / asp) + .025, fit.low + .035)) / 1.7)); x = (fit.m + r) / asp; y = end(o, x) - .7 * mix(sr, r, h) }   // low at the left, behind the corner of the roof, never above it and never behind the text
   v.sun = [mix(sx, x, h), mix(sy, y, h), mix(sr, r, h), 1]
   return { ...v, ...film(g), key: lerp(unit(v.key), unit(SHINE.key), t), rim: lerp(unit(v.rim), unit(SHINE.rim), t), mix: lerp(v.mix, SHINE.mix, t), bright: 1, horizon: end(g, v.sun[0]) + .004 * k, floor: lerp(v.floor, REACHES, k), ...sunbox(p, v, g, asp) }   // the sun is cut a hair below the edge of the ground, which covers it
 }
@@ -430,22 +432,22 @@ const full = () => Math.max(1, document.body.scrollHeight - $.clientHeight), whe
 measure(true); document.fonts.ready.then(() => measure(true))
 let p = where(), last = 0, born = 0, awake = 0; const wake = () => { awake = performance.now() + 2600 }
 words(p, Infinity)
-let him; const json = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error(r.status + ' ' + u)))
-const bring = (n, files, kind) => Promise.all([import(`./scenes/${n}.js`), ...files.map(f => loadAside(`data/${f}.bin`))]).then(([{ scene }, ...m]) => { if (kind) st.warm(kind); has[n] = scene(st, Object.fromEntries(files.map((f, i) => [f, st.add(m[i])])), colors) })
+let him; const json = u => soon(fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error(r.status + ' ' + u))))
+const bring = (n, files, kind) => Promise.all([soon(import(`./scenes/${n}.js`)), ...files.map(f => loadAside(`data/${f}.bin`))]).then(([{ scene }, ...m]) => { if (kind) st.warm(kind); has[n] = scene(st, Object.fromEntries(files.map((f, i) => [f, st.add(m[i])])), colors) })
 const STOCK = [   // where each file is needed first, what to do with it, and up to where it is needed
   [.08, () => loadAside('data/gear.bin').then(m => { Object.assign(gear, st.add(m, 'hero_')) }), OPEN],
   [.55, () => loadAside('data/temple.bin?4').then(m => { const q = st.add(m); q.brow.ghost = q.tip.ghost = q.ground.ghost = true }), PART.hall[0]],
   [.56, () => loadAside('data/gods.bin?2').then(m => { has.gods = st.add(m, 'gods_'); has.gods.bolt.ghost = true }), PART.hall[0]],
   [TAKE, () => loadAside('data/athlete.bin?3').then(m => { Object.assign(body, st.add(m)) }), FULL],
-  [WALK, () => Promise.all([loadAside('data/hall.bin'), import('./scenes/hall.js')]).then(([m, { hall }]) => { const q = st.add(m, 'hall_'); st.warm('HALL'); has.hall = (t, asp, o) => hall(t, asp, { ...q, ...has.women }, colors, { words: fit.hall, first: fit.hpe, ...o }); unseen.push(1.24 + GODS) }), PART.education[0]],
+  [WALK, () => Promise.all([loadAside('data/hall.bin'), soon(import('./scenes/hall.js'))]).then(([m, { hall }]) => { const q = st.add(m, 'hall_'); st.warm('HALL'); has.hall = (t, asp, o) => hall(t, asp, { ...q, ...has.women }, colors, { words: fit.hall, first: fit.hpe, ...o }); unseen.push(1.24 + GODS) }), PART.education[0]],
   [WALK, () => loadAside('data/women.bin?2').then(m => { has.women = st.add(m, 'maid_') }), PART.education[0]],
   [WALK - .01, () => loadAside('data/porch.bin').then(m => { has.porch = st.add(m, 'porch_'); st.warm('DOOR'); unseen.push(1.24 + GODS) }), PART.hall[0]],
   [PART.education[0] - AIR * (PART.education[1] - PART.education[0]), () => bring('education', ["edu"], 'EDU'), inside('education', 1 + AIR)],
   [PART.committees[0] - AIR * (PART.committees[1] - PART.committees[0]), () => bring('committees', ["com_athena"], 'VOTE'), inside('committees', 1 + AIR)],
   [PART.poi[0] - AIR * (PART.poi[1] - PART.poi[0]), () => bring('poi', ["colosseum"], 'RUIN'), inside('poi', 1 + AIR)],
   [PART.parachute[0] - AIR * (PART.parachute[1] - PART.parachute[0]), () => bring('parachute', ["horse", "hand"], 'HERD'), inside('parachute', 1 + AIR)],
-  [PART.parachute[1], () => Promise.all([loadAside('data/mouseshare.bin'), import('./scenes/mouseshare.js')]).then(([m, { picture, snap, amber }]) => { const q = st.add(m); has.mouse = Object.assign((t, asp, pull) => snap(picture(t, asp, q, {}, pull), st.info(), under), { amber }) }), REACH],
-  [THROW, () => Promise.all([loadAside('data/loose.bin'), import('./scenes/ending.js?2'), json('data/loose.json'), loadAside('data/socrates.bin?4')]).then(([m, { ending }, info, he]) => { st.warm('GAZE'); him = st.add(he); has.ending = ending(st, { socrates: him, loose: Object.assign(st.add(m), { info }) }) }), END]], NEED = [...STOCK]
+  [PART.parachute[1], () => Promise.all([loadAside('data/mouseshare.bin'), soon(import('./scenes/mouseshare.js'))]).then(([m, { picture, snap, amber }]) => { const q = st.add(m); has.mouse = Object.assign((t, asp, pull) => snap(picture(t, asp, q, {}, pull), st.info(), under), { amber }) }), REACH],
+  [THROW, () => Promise.all([loadAside('data/loose.bin'), soon(import('./scenes/ending.js?2')), json('data/loose.json'), loadAside('data/socrates.bin?4')]).then(([m, { ending }, info, he]) => { st.warm('GAZE'); him = st.add(he); has.ending = ending(st, { socrates: him, loose: Object.assign(st.add(m), { info }) }) }), END]], NEED = [...STOCK]
 const unseen = []   // moments to draw once, unseen, before anyone gets there
 const FRESH = [], lane = async () => { while (STOCK.length) { const here = where(), far = ([a]) => a > here - .3 ? a : 9 - a; STOCK.sort((a, b) => far(a) - far(b)); const item = STOCK.shift(); try { await item[1](); FRESH.push(...[.02, .15, .3].map(d => Math.min(END, item[0] + d))) } catch (e) { plain || console.warn(e) } item.here = true; wake() } }
 const loaded = loadMesh(Math.min(screen.width, screen.height) < 700 ? 'data/man_s.bin' : 'data/man.bin').then(m => { st.add(m, 'hero_'); html.classList.remove('wait'); wake() }).catch(e => plain || give(e)).then(() => Promise.all([lane(), lane()]))   // he comes first; without the temple or the athlete there is still the sun

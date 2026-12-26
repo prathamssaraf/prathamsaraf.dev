@@ -62,6 +62,7 @@ export function createGlide({ stops, times, where, go, wake, ready, gap, signal 
       if (visualViewport?.scale > 1.01) { leg = null; sent = []; freed = now; set = scrollY; at = p; speed = 0; return null }   // someone looks closer: hands off
       if (![set, ...sent].some(y => Math.abs(scrollY - y) <= 2)) { if (!freed) from = at; leg = null; sent = []; freed = now; set = scrollY }   // that was not us. Safari on a phone may still name a place where the page was a frame or two ago, so the last places that this put the page to are ours as well
       if (!leg) {
+        if (sent.length && now - rested > 600) sent = []
         speed = dt ? (p - at) / dt : 0; at = p; if (early && ready()) { push(early); early = 0 }
         else if (freed && now - freed > 700 && ready()) { freed = 0; const q = where(), goal = Math.abs(near(q) - q) < .01 ? near(q) : (q > from ? stops.find(s => s > q) : stops.findLast(s => s < q)) ?? near(q); if (Math.abs(goal - p) > .002) start(goal) }   // on in the direction in which it was moved: a link or the browser's own search leaves the page where a scene begins, before its place of rest
         if (!leg) return null
@@ -70,7 +71,7 @@ export function createGlide({ stops, times, where, go, wake, ready, gap, signal 
       l.t += dt * l.rate; const u = Math.min(1, l.t / l.T), was = at
       if (u >= 1) { at = go(l.goal); leg = null; speed = 0; rested = now }
       else { at = l.from + l.v * FADE * (1 - Math.exp(-l.t / FADE)) + l.way * cover(u, l.set, l.rest); speed = dt ? (at - was) / dt : speed; go(at) }
-      set = scrollY; sent = [...sent.slice(-7), set]; return at
+      set = scrollY; sent = [...sent.slice(-29), set]; return at
     },
   }
 }
