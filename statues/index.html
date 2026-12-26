@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" class="plain">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pratham Saraf (Statues)</title>
+<meta name="description" content="Pratham Saraf is a founding engineer at Soxton AI in New York, with a master’s in computer science from New York University and a paper at SIGGRAPH 2026.">
+<link rel="canonical" href="https://prathamsaraf.dev/statues/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pratham Saraf">
+<meta property="og:title" content="Pratham Saraf">
+<meta property="og:description" content="Pratham Saraf is a founding engineer at Soxton AI in New York, with a master’s in computer science from New York University and a paper at SIGGRAPH 2026.">
+<meta property="og:url" content="https://prathamsaraf.dev/statues/">
+<meta property="og:image" content="https://prathamsaraf.dev/statues/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A marble Zeus on his throne, printed in cream dots on deep red, beside the name Pratham Saraf">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8c1b16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f8ae3f'/%3E%3C/svg%3E">
+<script>if (window.WebGL2RenderingContext && window.DecompressionStream) document.documentElement.className = 'wait'   // without these, or without scripts, the words stay laid out as an ordinary page</script>
+<style>
+@font-face { font-family: Host; src: url(fonts/HostGrotesk.woff2); font-weight: 300 800; font-display: swap }
+:root { --paper: #8c1b16; --ink: #e6daca; --deep: #4d0c0b; --amber: #f8ae3f; --end: 6.3313; --m: clamp(20px, 2.5vw, 48px) }
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--paper); color: var(--ink); font: 400 clamp(1rem, 1.15vw, 1.375rem)/1.4 Host, sans-serif; letter-spacing: -.012em; scrollbar-color: var(--deep) var(--paper); -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100% }
+::selection { background: var(--amber); color: var(--deep) }
+body { height: calc(var(--end) * 660vh + 100vh); overflow-anchor: none }   /* 1 is 660vh of scroll: the scenes' --from and --to are counted in it */
+#view { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; scroll-margin: 100svh }   /* the margin is only there for measure(): the height that a phone's own bars never cover */
+.scene { position: absolute; left: 0; width: 100%; top: calc(var(--from, 6) * 660vh); height: calc((var(--to, 6) - var(--from, 6)) * 660vh + 100vh); pointer-events: none }   /* 6: until the script has given a scene its place, it waits far below, where the visitor counter does not see it */
+.pin { position: sticky; top: 0; height: 100vh; height: 100dvh }
+.top, .bottom, .links { position: absolute; max-width: calc(100% - 2 * var(--m)) }
+.credit { position: absolute; right: var(--m); bottom: calc(var(--m) * .7); font-size: .8em; text-align: right } .credit p { max-width: 15em } @media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 1001/1000) { .credit p { max-width: 9em } }
+.top { left: var(--m); top: var(--m) } .bottom { left: var(--m); bottom: var(--m) } .links { right: var(--m); top: var(--m) }
+.clip { display: flow-root; overflow: hidden; overflow: clip }   /* words slide in and out of these boxes */
+[data-at] { --y: 1; --slide: 115%; display: block; transform: translateY(calc(var(--y) * var(--slide))); will-change: transform; pointer-events: auto } [data-at^="-1"] { --y: 0 } nav[data-at] { --slide: 190% }
+.big { font-size: min(var(--size), (100vw - 2 * var(--m)) / var(--em, 1)); line-height: 1.12; letter-spacing: -.047em; font-weight: 400; white-space: nowrap; margin-left: -.05em }
+.big > * { padding-right: .06em }
+.big + .big { margin-top: -.2em }
+.top .big:first-child { margin-top: -.17em } .bottom .big:last-child { margin-bottom: -.17em }
+h1 { --size: min(9.8vw, 24vh) } h2 { --size: min(8.4vw, 21vh) }
+p { max-width: 19.5em; text-wrap: pretty } #wins p { max-width: 25em } #opening p { white-space: nowrap } h2 + .clip { margin-top: 1em } .clip + .clip:not(.big) { margin-top: .45em }
+html:not(.plain) .tap { padding-block: 10px; margin-bottom: -10px } html:not(.plain) .clip + .tap { margin-top: calc(.45em - 10px) } .tap [data-at], .credit [data-at] { --slide: 175% } .tap a { padding: 10px 8px; margin: 0 -8px } .links a { padding: 8px 4px; margin: -8px -4px }   /* a larger place to hit for a finger: the boxes grow, the words stay where they are */
+html:not(.plain) .credit .clip { padding-block: 8px; margin-block: -8px } html:not(.plain) .credit .clip + .clip { margin-top: calc(.45em - 16px) } .credit a { padding: 8px 3px; margin: 0 -3px }
+.links .clip { padding: 8px; margin: -8px } .links nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .9em; width: min(100vw - 2 * var(--m), 20em) }
+a { color: inherit; text-decoration: none } p a { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .2em }
+#opening .top { top: calc(var(--m) - .5em) } #opening .top .clip + .clip { margin-top: .75em } #me { width: max-content } #me img { display: block; width: 7.2em; height: 7.2em } #me canvas { display: block } #me [hidden] { display: none }
+a:hover { color: var(--amber) } a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px }
+html.amber { background: var(--amber) } .edge { display: none; position: fixed; z-index: 9; left: 0; right: 0; box-sizing: border-box; height: 12px; padding: 6px 0; background: #8c1b16 content-box; pointer-events: none } .edge.sun { background-color: var(--amber) } .edge.up { top: 0 } .edge.low { bottom: 0 } @supports (-webkit-touch-callout: none) { html:not(.amber) .edge:not(.sun), .amber .edge.sun { display: block } }   /* Safari on a phone paints its bars in the background colour of what is fixed to the edges of the screen, if that is more than 10 pixels high. These strips have a colour but paint nothing. It looks again only when another element takes the place, so there is one pair for each paper */
+#under { position: fixed; inset: 0; height: 100lvh; background: var(--amber); display: none; pointer-events: none }
+#dot { position: fixed; border-radius: 50%; background: var(--amber); display: none } .wait #dot { display: block; animation: wait .9s .4s ease-in-out infinite alternate both } @keyframes wait { from { opacity: 0 } }
+#end { color: var(--deep) } #end a:hover { color: #8c1b16 } #end .big a { width: max-content } #end a:focus-visible { outline-color: var(--deep) } #end .top { bottom: var(--m) } #end h2 { --size: min(11.4vw, 18vh); height: 100%; display: flex; flex-direction: column; justify-content: space-between } #end .big, #end .big + .big { margin-top: -.17em; margin-bottom: -.17em } .late { --paper: #f8ae3f }   /* the last scene is printed on amber */
+@media (max-width: 600px) and (min-aspect-ratio: 1001/1000) { .links nav { width: 11.5em; justify-content: start } }
+@media (max-aspect-ratio: 1/1) {
+  html { font-size: clamp(1rem, 2.3vw, 1.375rem) } p { max-width: 21.5em }
+  h1 { --size: min(19vw, 128px, 14vh) } h2 { --size: min(17.5vw, 112px, 13vh) }
+  #me img { width: min(6em, 12vh); height: min(6em, 12vh) }
+  .credit { --x: min(18.5vw, 8.4vh); font-size: clamp(11px, var(--x) * .225, .8em); bottom: auto; top: calc(var(--m) + 3.15 * var(--x)); transform: translateY(-50%) } .credit p { max-width: min(23em, 100vw - 2 * var(--m) - .95 * var(--x)); line-height: 1.35 }   /* beside the short X */
+  #end .top { bottom: auto } #end h2 { --size: min(18.5vw, 8.4vh); height: auto } #end .big { margin: 0 0 0 -.05em } #end .big + .big { margin: -.2em 0 0 -.05em } #end .big:first-child { margin-top: -.17em }
+  .links { right: auto; left: var(--m); top: auto; bottom: var(--m) } #opening .bottom { bottom: calc(var(--m) + 3.1em) }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) { html { font-size: .84375rem } h2 + .clip { margin-top: .5em } }
+@media (prefers-reduced-motion: reduce) { .wait #dot { animation: none } }
+.votes h2 { --em: 5.74 } .votes .big:last-child { padding-bottom: .09em; margin-bottom: -.09em } .votes p { max-width: none; white-space: nowrap } .votes p a { text-decoration: none }
+@media (max-aspect-ratio: 1/1) { .votes p { font-size: clamp(13px, min((100vw - 2 * var(--m)) / 25.4, 1.66vh), 1.375rem) } .votes h2 + .clip { margin-top: .8em } .votes .clip + .clip:not(.big) { margin-top: .38em } }
+@media (max-width: 369px) { .votes .clip:not(.big) { margin-right: -1rem } } @media (max-width: 349px) { .votes p { white-space: normal } }
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) { .votes h2 { --size: min(8.4vw, 13vh) } .votes p { font-size: 13px; line-height: 1.33 } .votes .clip + .clip:not(.big) { margin-top: .3em } }
+@supports (height: 1svh) { @media (max-height: 500px) and (min-aspect-ratio: 1501/1000) { html:not(.plain) { font-size: min(.84375rem, 4.1svh) } h1 { --size: min(9.8vw, 21svh) } h2 { --size: min(8.4vw, 18svh) } #end h2 { --size: min(11.4vw, 18svh) } .votes h2 { --size: min(8.4vw, 13svh) } html:not(.plain) .votes p { font-size: min(13px, 3.7svh) } .credit { font-size: 10.8px } .credit nav span { white-space: nowrap } } }   /* a phone on its side, with the browser's bars showing: everything is sized by the height that stays visible */
+.rest [data-at] { transform: none !important }
+.plain body { height: auto } .plain #view, .plain #under { display: none !important } .plain .credit { transform: none; text-align: left; margin-top: 2rem; font-size: 1rem } .plain .scene, .plain .pin, .plain .pin > div { position: static; height: auto; max-width: none } .plain .scene { padding: var(--m) } .plain .clip:not(.big), .plain h1, .plain h2 { margin-bottom: 1rem } .plain [data-at] { transform: none } .plain #end { color: inherit }
+</style>
+<body>
+<i class="edge up"></i><i class="edge low"></i><i class="edge up sun"></i><i class="edge low sun"></i><div id="under"></div><canvas id="view" aria-hidden="true"></canvas><i id="dot"></i>
+<main>
+<section class="scene" id="opening" style="--from: 0; --to: .2"><div class="pin">
+  <div class="top"><div class="clip"><div data-at="-1 .07 2" id="me"><img src="data/me.webp" alt="Portrait of Pratham Saraf" width="112" height="112"></div></div><div class="clip"><p data-at="-1 .07 3">Founding Engineer at Soxton AI<br>in New York.</p></div></div>
+  <div class="links"><div class="clip"><nav data-at="-1 .07 3" aria-label="Contact"><a href="mailto:prathamssaraf@gmail.com">Email</a><a href="https://www.linkedin.com/in/prathamssaraf/">LinkedIn</a><a href="https://github.com/prathamssaraf">GitHub</a><a href="https://x.com/prathamssaraf">X</a><a href="../pratham_resume_oct_new.pdf">Résumé</a></nav></div></div>
+  <div class="bottom"><h1><span class="clip big"><span data-at="-1 .07">Pratham</span></span> <span class="clip big"><span data-at="-1 .07 1">Saraf</span></span></h1></div>
+</div></section>
+<section class="scene" id="research" style="--from: .15; --to: .55"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at=".25 .43">Dichoptic</span></span> <span class="clip big"><span data-at=".25 .43 1">Foveation</span></span></h2></div>
+  <div class="bottom"><div class="clip"><p data-at=".27 .43 2">Publication, 2026</p></div><div class="clip"><p data-at=".27 .43 3">SIGGRAPH, with five co-authors at NYU. In a VR headset, we blur the picture for one eye and sharpen it for the other. You still see one sharp picture, and the computer has less to draw.</p></div><div class="clip tap"><p data-at=".27 .43 4"><a href="https://arxiv.org/abs/2609.16385">Read the paper</a></p></div></div>
+</div></section>
+<section class="scene" id="soxton" style="--from: .76; --to: 1.17"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at=".885 1.045">Soxton AI</span></span></h2>
+  <div class="clip"><p data-at=".885 1.045 2">Founding Engineer, 2026–now</p></div>
+  <div class="clip"><p data-at=".885 1.045 3">Soxton is an AI legal service for startups. Helped build our MCP server, lawyer dashboard and AI drafting tools, and now preparing&nbsp;for&nbsp;SOC&nbsp;2.</p></div>
+  <div class="clip tap"><p data-at=".885 1.045 4"><a href="https://www.soxton.ai/">soxton.ai</a></p></div></div>
+</div></section>
+<section class="scene" id="hpe" data-part="hall"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at=".14 .42">Hewlett</span></span> <span class="clip big"><span data-at=".14 .42 1">Packard</span></span> <span class="clip big"><span data-at=".14 .42 2">Enterprise</span></span></h2>
+  <div class="clip"><p data-at=".14 .42 3">Data science intern, Mumbai<br>2023–2024</p></div>
+  <div class="clip"><p data-at=".14 .42 4">Helped build ML models that spot faults early across 100+ servers, and a computer vision model that finds and masks Aadhaar (Indian ID) details in documents.</p></div></div>
+</div></section>
+<section class="scene" id="ongc" data-part="hall"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at=".68 1.06">Oil and</span></span> <span class="clip big"><span data-at=".68 1.06 1">Natural Gas</span></span> <span class="clip big"><span data-at=".68 1.06 2">Corporation</span></span></h2>
+  <div class="clip"><p data-at=".68 1.06 3">Project intern, Mumbai<br>2023</p></div>
+  <div class="clip"><p data-at=".68 1.06 4">Helped build a model that predicts when equipment needs maintenance, and a live view of sensor data.</p></div></div>
+</div></section>
+<section class="scene" id="education" data-part="education"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at="0 1">Education</span></span></h2>
+  <div class="clip"><p data-at="0 1 2">New York University, 2026<br>Master’s in computer science. Teaching assistant for Deep Learning, tutor for Numerical Computing, and research assistant in computer vision and VR.</p></div>
+  <div class="clip"><p data-at="0 1 3">Manipal University Jaipur, 2024<br>Bachelor’s in data science engineering</p></div></div>
+</div></section>
+<section class="scene" id="committees" data-part="committees"><div class="pin">
+  <div class="top votes"><h2><span class="clip big"><span data-at="0 1">Committees</span></span> <span class="clip big"><span data-at="0 1 1">and reviewing</span></span></h2>
+  <div class="clip"><p data-at="0 1 2"><a href="https://etra.acm.org/2027/">ACM ETRA, 2027</a><br>Program committee, short papers on eye tracking</p></div>
+  <div class="clip"><p data-at="0.155 1 0"><a href="https://ieee-biometrics.org/publications/t-biom/">IEEE T-BIOM</a><br>Reviewer, journal papers on biometrics</p></div>
+  <div class="clip"><p data-at="0.32 1 0"><a href="https://www.cgs-network.org/cgi27/">CGI, 2027</a><br>Reviewer, papers on computer graphics</p></div>
+  <div class="clip"><p data-at="0.485 1 0"><a href="https://xrmemory.org/workshop/vr2027/">XRMemory at IEEE VR, 2027</a><br>Program committee, workshop papers on memory in XR</p></div>
+  <div class="clip"><p data-at="0.65 1 0"><a href="https://sites.google.com/umn.edu/wisp">WISP at IEEE VR, 2027</a><br>Program committee, workshop papers on cybersickness</p></div>
+  <div class="clip"><p data-at="0.815 1 0"><a href="https://immersivedigitaltwins.org/">WIDgiT at IEEE VR, 2027</a><br>Program committee, workshop papers on digital twins</p></div></div>
+</div></section>
+<section class="scene" id="poi" data-part="poi"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at="0 1">POI Deck</span></span></h2>
+  <div class="clip"><p data-at="0 1 2">Watches hundreds of New York traffic cameras for dangerous activity, all on one computer. Our team won NYC Spark Hack.</p></div>
+  <div class="clip tap"><p data-at="0 1 3"><a href="https://github.com/prathamssaraf/poi-deck" data-project="POI Deck" aria-label="Code on GitHub, POI Deck">Code on GitHub</a></p></div></div>
+</div></section>
+<section class="scene" id="parachute" data-part="parachute"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at="0 1">Parachute</span></span></h2>
+  <div class="clip"><p data-at="0 1 2">A shared coding workspace where everyone brings their own AI agent, and one more AI keeps them from clashing. Built with a team at YHack.</p></div>
+  <div class="clip tap"><p data-at="0 1 3"><a href="https://github.com/prathamssaraf/Parachute" data-project="Parachute" aria-label="Code on GitHub, Parachute">Code on GitHub</a></p></div></div>
+</div></section>
+<section class="scene" id="mouseshare" data-part="mouse"><div class="pin">
+  <div class="top"><h2 style="--em: 5.21"><span class="clip big"><span data-at=".1 1.0">MouseShare</span></span></h2>
+  <div class="clip"><p data-at=".1 1.0 2">Shares one mouse, keyboard, clipboard and files between a Mac and a Windows PC. Free and open source.</p></div>
+  <div class="clip tap"><p data-at=".1 1.0 3"><a href="https://github.com/prathamssaraf/mouseshare" data-project="MouseShare" aria-label="Code on GitHub, MouseShare">Code on GitHub</a></p></div></div>
+</div></section>
+<section class="scene" id="wins" data-part="man"><div class="pin">
+  <div class="top"><h2><span class="clip big"><span data-at="0 1">Hackathon</span></span> <span class="clip big"><span data-at="0 1 1">wins</span></span></h2>
+  <div class="clip"><p data-at="0 1 2">NYC Spark Hack, 2026<br>First place, with POI Deck</p></div>
+  <div class="clip"><p data-at="0 1 3">GIDE Hackathon, a16z NYC Tech Week, 2026<br>Winner</p></div>
+  <div class="clip"><p data-at="0 1 4">NYC Running Hackathon, Betaworks, 2026<br>First place</p></div></div>
+</div></section>
+<section class="scene" id="end" data-part="last"><div class="pin">
+  <div class="top"><h2><span class="clip big"><a data-at=".1 9" href="mailto:prathamssaraf@gmail.com">Email</a></span> <span class="clip big"><a data-at=".1 9 1" href="https://www.linkedin.com/in/prathamssaraf/">LinkedIn</a></span> <span class="clip big"><a data-at=".1 9 2" href="https://github.com/prathamssaraf">GitHub</a></span> <span class="clip big"><a data-at=".1 9 3" href="https://x.com/prathamssaraf">X</a></span> <span class="clip big"><a data-at=".1 9 4" href="../pratham_resume_oct_new.pdf">Résumé</a></span></h2></div>
+  <div class="credit"><nav class="clip" aria-label="Other versions of this site"><p data-at=".72 9">Other versions: <span><a href="../">TL;DR</a>, <a href="../opus-5.5/">Opus 5.5</a>, <a href="../opus-5.6/">Opus 5.6</a></span></p></nav><div class="clip"><p data-at=".72 9 1">Most of the statues began as 3D scans shared by other people. <a href="credits.html">Credits</a></p></div></div>
+</div></section>
+</main>
+
+<script type="module">
+const html = document.documentElement, $ = document.getElementById('view'), find = s => document.querySelector(s), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 4
+// No WebGL2, or the figure did not arrive: back to the ordinary page
+let plain = false; const hands = new AbortController(), give = e => { plain = true; hands.abort(); html.className = 'plain'; if (e) throw e }   // hands: whatever holds the wheel, the finger and the keys lets go
+// A heavily zoomed window has no room for both the words and the picture: the ordinary page there
+const tiny = () => html.clientWidth < 440 && html.clientHeight < 320, small = tiny(); addEventListener('resize', () => { if (tiny() !== small) location.reload() }); if (small) { give(); await new Promise(() => {}) }
+const place = () => { for (const e of document.querySelectorAll('[data-part]')) { const [a, b] = PART[e.dataset.part], q = [...e.querySelectorAll('[data-at]')]; for (const x of q) { const [f, t, i = 0] = x.dataset.at.split(' ').map(Number); x.dataset.at = [a + f * (b - a), a + t * (b - a), i].map(v => +v.toFixed(4)).join(' ') } const n = q.map(x => x.dataset.at.split(' ').map(Number)); e.style.setProperty('--from', Math.min(...n.map(v => v[0])) - .1); e.style.setProperty('--to', Math.min(END, Math.max(...n.map(v => v[1])) + .12)) } }
+const [{ createStage, loadMesh, loadAside, land, unit }, { createGlide }] = await Promise.all([import('./stage.js?8'), import('./glide.js?2').catch(() => ({}))]).catch(give), st = createStage($) || give(Error('WebGL2 is not available'))
+// The graphics chip may drop the picture. The words go on; if it comes back the page starts again, if not it becomes the ordinary page
+let lost = 0; $.addEventListener('webglcontextlost', e => { e.preventDefault(); $.style.visibility = 'hidden'; lost = setTimeout(give, 3000) }); $.addEventListener('webglcontextrestored', () => location.reload())
+
+// A smooth curve through [scroll, value] pairs that never overshoots
+const path = k => {
+  const n = k.length, d = k.slice(1).map((b, i) => (b[1] - k[i][1]) / (b[0] - k[i][0]))
+  const m = k.map((_, i) => i === 0 || i === n - 1 || d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]))
+  return x => {
+    if (x <= k[0][0]) return k[0][1]; if (x >= k[n - 1][0]) return k[n - 1][1]
+    let i = 0; while (x > k[i + 1][0]) i++
+    const h = k[i + 1][0] - k[i][0], t = (x - k[i][0]) / h, a = t * t * t, b = t * t
+    return (2 * a - 3 * b + 1) * k[i][1] + (a - 2 * b + t) * h * m[i] + (3 * b - 2 * a) * k[i + 1][1] + (a - b) * h * m[i + 1]
+  }
+}
+
+// The scroll, from 0 to 1. Up to OPEN we look at Zeus; from IN on, the bright centre of one eye opens like a window onto the temple
+const IN = .5, OPEN = .6, FOV = .5, LENS = 1 / (2 * Math.tan(FOV / 2)), FACE = .05, EYE = [.56, .27, 1.985], DOT = .0255
+const EAVE = [[-6.7, 7.85, 12.1], [-6.7, 7.85, -12.1]], BACK = [-6.2, 0, -11.75]   // the two ends of the roof's long edge; the far column
+const bust = {
+  yaw: path([[.07, 0], [.17, -.2], [.27, 0]]), pitch: path([[.07, 0], [.26, .015], [.58, 0]]), push: path([[.26, 1], [.43, .95]]), dist: path([[.42, 6.2], [.6, 2.36]]), x: path([[.43, FACE], [.55, EYE[0]]]),
+  coarse: path([[.24, 0], [.3, 1], [.43, 1], [.49, 0]]),
+}
+const GEAR = ['shell', 'cloth', 'amber', 'glass'], gear = {}
+const lowered = k => { const a = -.4 * k, c = Math.cos(a), n = Math.sin(a), y = .25 + 5 * k, z = 1.5 + .5 * k; return new Float32Array([1, 0, 0, 0, 0, c, n, 0, 0, -n, c, 0, 0, y - .25 * c + 1.5 * n, z - .25 * n - 1.5 * c, 1]) }   // the headset, k from 1 (above the picture, its front raised) to 0 (on his head)
+const temple = {
+  x: path([[.5, 0], [.72, 0], [.95, -10.5], [1, -10.8]]), y: path([[.5, .9], [.72, .4], [.95, -.25]]), z: path([[.5, 92], [.62, 76], [.74, 64], [.95, 22.5], [1, 22]]),
+  ax: path([[.5, 0], [.72, 0], [.95, -4.3]]), ay: path([[.5, 6.4], [.72, 5.6], [.95, 5.2]]), rise: path([[.5, 2.2], [.545, .42]]), drop: path([[.5, .5], [.56, 0]]), ground: path([[.6, 0], [.68, 1]]),
+  sun: path([[.59, 1.25], [.7, .37], [.78, .33], [.93, .27]]), go: path([[.74, 0], [.88, .86], [.91, 1]]), sx: path([[.74, .5], [.93, .2], [1, .19]]), sy: path([[.59, .5], [.7, .4], [.93, .72], [1, .74]]),
+  kx: path([[.7, 0], [.76, -.5], [.93, -.72]]), ky: path([[.7, .34], [.93, .42]]), kz: path([[.7, -.85], [.76, .1], [.83, .4], [.93, .62]]), key: path([[.7, .35], [.8, 1], [.9, 1.15]]), rim: path([[.72, -1], [.92, .8]]), rimz: path([[.72, -.2], [.92, -.5]]), edge: path([[.72, 1.5], [.92, .7]]),
+}
+// The sun is the athlete's disc: its middle, the way it faces and its half width, as he holds it
+const GODS = .28   // the flight past the gods in the gable takes this much longer than the walk did without them. Everything after it moves by the same amount, here and nowhere else (and --end in the style sheet)
+const REACH = 5.1013 + GODS, TAKE = REACH + .1, STAND = TAKE + .17, THROW = STAND + .16, FULL = THROW + .16, LAST = [FULL + .06, 6.0113 + GODS], END = 6.0513 + GODS, DISC = [-1.7937, 7.2794, .6391], FACING = unit([.4311, .1593, .8881]), WIDE = .7372, MAN = [0, 4.02, 0]
+// The parts in between, from and to. Each runs from 0 to 1 by its own clock, and a little before and after it while one becomes the next
+const WALK = 1.045, later = o => Object.fromEntries(Object.entries(o).map(([n, q]) => [n, q.map(v => v + GODS)])), PART = { man: [TAKE + .15, TAKE + .32], last: LAST, ...later({ hall: [1.45, 1.93], education: [2.1369, 2.5169], committees: [2.7277, 3.1877], poi: [3.4229, 3.9229], parachute: [4.1213, 4.5013], mouse: [4.6213, 4.9013] }) }, LAND = 4.6213 + GODS, PULL = 4.9813 + GODS, clock = (p, n) => (p - PART[n][0]) / (PART[n][1] - PART[n][0]), inside = (n, t) => PART[n][0] + t * (PART[n][1] - PART[n][0])
+// Where the page comes to rest when it plays by itself, and how many seconds it takes to get there from the place before
+const REST = [[0], [.36, 2.4], [1, 3.6], [inside('hall', .25), 7.4], [inside('hall', .94), 4.6], [inside('education', .69), 3], [inside('committees', .94), 4.4], [inside('poi', .83), 3.8], [inside('parachute', .92), 3.8], [inside('mouse', .85), 2.6], [STAND + .08, 3.6], [END, 4]]
+const colors = { paper: rgb('#8c1b16'), ink: rgb('#e6daca'), deep: rgb('#4d0c0b'), amber: rgb('#f8ae3f') }
+const look = { colors, fov: FOV, paper: .27, crisp: 1.2, gain: 1.1 }
+
+// The figure is fitted to the room that the words leave free. Upright screens: between them. Wide ones: right of them
+const fit = { up: null }, goal = {}
+function measure(jump) {
+  const W = $.clientWidth, H = $.clientHeight; if (!W || !H) { fit.up = null; return }
+  const at = (s, side) => { const e = find(s); return e.getBoundingClientRect()[side] - (side === 'top' || side === 'bottom' ? e.closest('.pin').getBoundingClientRect().top : 0) }
+  const up = W <= H; goal.low = at('#soxton .top', 'bottom') / H; goal.right = (at('#soxton .clip:last-child p', 'right') - W / 2) / H; goal.m = at('#soxton .top', 'left') / H
+  const low = at('#wins .top', 'bottom') + H * .03, right = Math.max(...[...document.querySelectorAll('#wins span span, #wins p')].map(e => e.getBoundingClientRect().right)) + W * .03, side = Math.min(20, W * .02), S = Math.min(H, parseFloat(getComputedStyle($).scrollMarginTop) || H)   // the athlete stands below the words, or to the right of them
+  goal.man = up ? (k => ({ k: k / H, x: .5, y: (low + S * .985) / 2 / H }))(Math.min((S * .985 - low) / 8.1, (W - 2 * side) / 5.3)) : (k => ({ k: k / H, x: (right + W - side) / 2 / W, y: S / 2 / H }))(Math.min(S * .95 / 8.1, (W - side - right) / 5.3)); goal.orb = up ? { x: .5, y: .44, r: Math.min(.3, .35 * W / H) } : { x: .4, y: .47, r: .3 }
+  // his head reaches 2.4 to each side of the bridge of his nose, 1.95 above his eyes and 3.1 below; k: pixels for one of these units
+  const stand = (k, x, y) => ({ r: H * LENS / k, sx: x * 2 / W - 1, sy: 1 - y * 2 / H }), edge = q => Math.max(...[...document.querySelectorAll(q)].map(e => e.getBoundingClientRect().right))
+  if (up) {   // upright: his head is as high as the room allows, and he fades into the paper above the words. First the whole god on his throne, then the head alone
+    const between = (a, b, wide, low, side) => { const k = Math.max(H * .02, Math.min((b - a - 20) / (2.25 + low), W / wide)), y = a + (b - a - 20 - (2.25 + low) * k) * .4 + 10 + 2.25 * k; return { ...stand(k, W / 2 + side * k, y), low: (b - 6 - y) / k } }
+    goal.a = between(at('#opening .top', 'bottom'), at('#opening .bottom', 'top'), 18.4, 12, -.25); goal.b = between(at('#research .top', 'bottom'), at('#research .bottom', 'top'), 4.8, 3.1, -.05)
+  }
+  else {
+    const gap = H * .025, e = find('#opening h1 span span'), last = edge('#opening h1 span span'), name = last + gap, foot = at('#opening h1 .clip', 'bottom') - e.offsetHeight * .19, head = foot - e.offsetHeight * .7, air = Math.max(6, H * .012)   // foot, head: between them stand the letters of the first name
+    const near = (a, z, k) => a / (1 - z * k / (H * LENS))   // how far something reaches from the bridge of his nose, a to the side and z in front of it, seen from as near as the size k asks for
+    const seat = more => { const l = name + more; let k = H * .09; for (let i = 0; i < 8; i++) k = Math.max(H * .03, Math.min(H * .09, (W - l - 8) / (near(7.23, 4.24, k) + near(8.23, 5.4, k)))); const x = Math.max(W * .5, l + near(7.23, 4.24, k) * k), nav = x + 2.5 * k > at('#opening nav', 'left') ? at('#opening nav', 'bottom') + H * .01 : 0; return { k, x, y: Math.max(H * .04 + 2.5 * k, nav + 2 * k) } }   // the god on his throne, right of the name, the sceptre beside it. His hair stays below the links
+    // He turns to the pointer, and then, too, nothing of him may touch the name: how far the corners on that side would have to go, to the right, or down where it is only the armrest and a little
+    const free = g => { let right = 0, down = 0; for (const a of [-TURN[0], 0, TURN[0]]) for (const b of [-TURN[1], 0, TURN[1]]) for (const [x, y, z] of SIDE) {
+      const u = x - FACE, v = y - EYE[1], q = u * Math.sin(a) + z * Math.cos(a), s = g.k / (1 - (q * Math.cos(b) + v * Math.sin(b)) * g.k / (H * LENS)), X = g.x + (u * Math.cos(a) - z * Math.sin(a)) * s, Y = g.y - (v * Math.cos(b) - q * Math.sin(b)) * s, r = last + air - X, d = foot + air - Y
+      if (r > 0 && d > 0 && Y > head - air) if (y < -6.4 && d < H * .06) down = Math.max(down, d); else right = Math.max(right, r) } return [right, down] }
+    let g, more = 0; for (let i = 0; i < 5; i++) { g = seat(more); const [r, d] = free(g); g.y += d; if (r < 1) break; more += r } goal.a = stand(g.k, g.x, g.y)
+    const title = edge('#research h2 span span') + gap, text = edge('#research p') + gap, back = k => 6.8 / (1 + 6.3 * k / (H * LENS)); let k = Math.min(H * .178, (W - title - 8) / 5.2); for (let i = 0; i < 4; i++) k = Math.min(k, (W - text - 8) / (back(k) + 2.6))
+    k = Math.max(H * .05, k); const x = Math.max(title + 2.6 * k, text + back(k) * k, Math.min(7.8 * k, W * .66)); goal.b = stand(k, x, H * .04 + 2.1 * k)
+    let a = 0; while (a < TURN[0] && x - (6.9 * Math.cos(a) + 6.3 * Math.sin(a)) * k / (1 - (6.9 * Math.sin(a) - 6.3 * Math.cos(a)) * k / (H * LENS)) > text - gap + air) a += .005; goal.b.turn = Math.max(0, a - .005) }   // his head: right of the title, the back of the throne right of the text, and, where that is possible, so that the sceptre is out of the picture (7.8). To the pointer on the right he turns only as far as the back of the throne stays clear of the text
+  html.classList.add('rest'); fit.lines = textLines('#soxton .top', W, H); fit.hall = textLines('#hpe .top, #ongc .top', W, H); fit.hpe = textLines('#hpe .top', W, H); fit.clear = Object.fromEntries(CHAIN.map(n => { const l = textLines(`#${n} .top`, W, H); return [n, { right: Math.max(...l.map(q => q[0])), bottom: Math.max(...l.map(q => q[1])) }] })); fit.end = room(W, H); html.classList.remove('rest')
+  if (jump === true || up !== fit.up) Object.assign(fit, goal, { up }, Object.fromEntries(['a', 'b', 'man', 'orb'].map(s => [s, { ...goal[s] }])))
+}
+// the lower right corner of every line of text at rest, as parts of the screen
+const textLines = (q, W, H) => [...document.querySelectorAll(q)].flatMap(e => { const top = e.closest('.pin').getBoundingClientRect().top, w = document.createTreeWalker(e, 4), r = document.createRange(), out = []; while (w.nextNode()) { r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width) out.push([q.right / W, (q.bottom - top - q.height * .15) / H]) } return out })
+const textLeft = q => { const w = document.createTreeWalker(find(q), 4), r = document.createRange(), out = []; while (w.nextNode()) { r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width) out.push(q.left) } return out }
+const room = (W, H) => {   // the paper that the links of the last scene leave free: left, top, right, bottom; and where the small print begins: left, top
+  const r = [...document.querySelectorAll('#end .big > *')].map(e => e.getBoundingClientRect()), top = find('#end .pin').getBoundingClientRect().top, m = parseFloat(getComputedStyle(find('#end .top')).left)
+  const small = find('#end .credit').getBoundingClientRect(); return W > H ? [(Math.max(...r.map(q => q.right)) + H * .075) / W, m / H, 1 - m / W, 1, (Math.min(...textLeft('#end .credit')) - H * .02) / W, (small.top - top) / H - .02] : [m / 2 / W, (Math.max(...r.map(q => q.bottom)) - top + H * .012) / H, 1 - m / 2 / W, Math.min(1, find('#end .pin').clientHeight / H)] }   // upright: down to where a phone's own bars begin, if they are showing
+function settle(k) { for (const i of ['low', 'right', 'm']) fit[i] += (goal[i] - fit[i]) * k; for (const s of ['a', 'b', 'man', 'orb']) for (const i in goal[s]) fit[s][i] += (goal[s][i] - fit[s][i]) * k }
+
+const TURN = [.15, .06], SIDE = [[-7.43, 1.21, 3.04], [-7.07, -.6, 3.24], [-7.85, -2.08, 4.01], [-7.72, -3.53, 2.86], [-7.08, -4, 4.15], [-7.37, -4.79, 2.12], [-7.12, -5.58, 4.42], [-5.89, -6.7, 5.39], [-7.16, -6.76, 4.65], [-7.84, -6.99, 4.39], [-7.8, -7.02, 5.43], [-8.01, -7.26, 3.93], [-7.73, -7.98, 4.65], [-7.35, -9.2, 4.41], [-7.35, -9.78, 4.52], [-7.36, -10.32, 4.6], [-7.35, -11.08, 4.76], [-7.36, -11.86, 4.89], [-7.36, -12.55, 5.02], [-7.33, -13.71, 5.25], [-6.59, -14.58, 10.06]]   // how far he turns to the pointer at the most; and the outermost points of his sceptre and his throne on the side of the name
+const mouse = { x: 0, y: 0, vx: 0, vy: 0, on: 0, hx: 0, hy: 0, seen: 0 }, turn = [0, 0], aim = [.5, .5, 0]
+let gather = 0
+
+function bustView(p, asp, time) {
+  const near = ease(clamp((p - .42) / .13)), free = 1 - ease(clamp((p - .41) / .08)), yaw = bust.yaw(p) + Math.max(turn[0], -mix(TURN[0], fit.b.turn ?? TURN[0], ease(clamp((p - .07) / .19)))) * free, pitch = bust.pitch(p) + turn[1] * free, at = [bust.x(p), EYE[1], 0], t = ease(clamp((p - .07) / .19)), A = fit.a, B = fit.b   // free: he follows the pointer, but looks straight ahead before the eye opens
+  const r = mix(A.r * (B.r / A.r) ** t * bust.push(p), bust.dist(p), near), sx = mix(A.sx, B.sx, t) * (1 - near), sy = mix(A.sy, B.sy, t) * (1 - near), k = ease(clamp((p - .38) / .12)), L = (a, b) => a.map((x, i) => mix(x, b[i], k)), down = 1 - ease(clamp((p - .08) / .15)), on = down < 1 && gear.shell   // k: from the light on his face to the light on the headset; down: how far the headset still is above him
+  const eye = [at[0] + r * Math.sin(yaw) * Math.cos(pitch), at[1] + r * Math.sin(pitch), r * Math.cos(yaw) * Math.cos(pitch)], coarse = bust.coarse(p); if (on) for (const n of GEAR) gear[n].model = lowered(down)
+  const v = { ...look, crisp: 1.25, show: ['hero_man', ...(on ? GEAR.map(n => gear[n].name) : [])], worn: ease(clamp((p - .19) / .045)), eye, at, shift: [sx, sy], key: L([-.62, .64, .46], [-.75, .38, .7]), rim: L([1, .3, -.3], [1, .25, -.3]), fill: L([.7, -.2, .7, .1], [-.25, -.35, .9, .5]), mix: L([1.4, .05, .9, .22], [.95, .1, .8, .2]), tone: L([1.5, 1.2, 1], [1.2, .75, 1]), flag: [mix(-22, -4.6, t), mix(-20, -2.4, t), .5 * t], mid: [mix(.3, .1, t), mix(-5, -1.4, t), mix(1, 0, t)], reach: mix(13, 6.5, t), soft: mix(.0009, .0014, t), spin: bust.yaw(p), eyes: [FACE, EYE[1], .51, p > IN ? 1.5 : 1.9], gaze: [0, 0, ease(clamp((p - .225) / .03))], split: [mix(-.02, .5 + sx / 2, coarse), coarse > 0 ? .8 : 0], time, mouse, scatter: gather }
+  Object.assign(v, { melt: 1, fade2: fit.up ? (l => [l, l + mix(2.4, .7, t)])(EYE[1] - mix(A.low, B.low, t)) : [mix(-40, -4.05, t), mix(-38, -3.15, t)], pass: ease(clamp((t - .7) / .3)) })   // upright screens: he fades into the paper above the words. The others: only the shoulders do, and only where a window is so high that they would stand behind the text
+  if (coarse > 0) { const [x, y, z] = land(v, [2 * FACE - EYE[0], EYE[1], EYE[2]], asp); v.crude = [x, y, LENS / z] }
+  return v
+}
+
+function templeView(q, asp, time, disc) {   // disc: the opening eye
+  const hold = disc ? 1 - ease(clamp((q - .53) / .045)) : 0   // the eye opens on plain sky, then the temple rises into it. While hold is 1 the picture moves and grows with the eye
+  const pose = q => {
+    const p = fit.up || q < .74 ? q : .74 + (q - .74) * .65, close = clamp((p - .74) / .2), far = mix(Math.max(1, .8 / asp), fit.up ? 1.5 : Math.max(1, 1.5 / asp), close)   // on wide screens the camera stops while the frieze, the corner and the steps are all in the picture
+    let z = temple.z(p) * far; if (hold) z *= (9.8 * LENS / disc[2] / z) ** hold
+    return { p, close, fov: FOV, at: [temple.ax(p) * (fit.up ? 1 - close : 1), temple.ay(p) + (fit.up ? 1.5 * close : 0), 0], eye: [temple.x(p) * far, temple.y(p), z] }
+  }
+  const s = pose(q), { p, close, eye, at } = s, see = (o, q) => { const [x, y] = land(o, q, asp); return [(x - .5) * asp, y] }   // right of the middle and down from the top, in screen heights
+  const flat = Math.hypot(at[0] - eye[0], at[2] - eye[2]), rise = (at[1] - eye[1]) / flat, grow = temple.ground(q), ends = (o, reach) => { const d = Math.hypot(o.at[0] - o.eye[0], o.at[2] - o.eye[2]); return .5 + (o.at[1] - o.eye[1]) / d * LENS + (o.eye[1] + .9) / (d + reach) * LENS }   // ends: how far down the ground begins
+  const read = ease(clamp((q - .74) / .12)), [ra, rb] = EAVE.map(q => see(s, q))   // read: the text is about to come in
+  const beside = (o, a, b) => Math.max(0, fit.right + .035 - a[0] - (b[0] - a[0]) * (fit.low - a[1]) / (b[1] - a[1])) * 2 / asp   // how far to move the picture so that the roof's long edge stays right of the text
+  let sx = 0, sy = fit.up ? -.14 * (1 - close) : 0, x, y, sun = temple.sun(p)   // on upright screens the wide view sits nearer the middle
+  if (fit.up) {
+    if (close > 0) sy += Math.min(0, -2 * (fit.low + .035 - Math.min(...[[0, 9.5, 12], ...EAVE, [6.7, 7.85, 12.1]].map(q => see(s, q)[1])))) * close   // the roof stays below the last line of text, and the sun goes down behind it
+    x = temple.sx(p); y = mix(.47, mix(ra[1], rb[1], clamp(((x - .5) * asp - ra[0]) / Math.min(-.02, rb[0] - ra[0]))) - sy / 2, ease(close))
+    sun *= mix(1, Math.min(1, 1.2 * asp), clamp((q - OPEN) / .1)); sun = mix(sun, Math.min(sun, Math.max(.05, y - fit.low - .04)), read); y = mix(y, Math.max(y, fit.low + .04 + sun), read)
+  } else {
+    if (read > 0) sx = beside(s, ra, rb) * read
+    const e = pose(1), shift = beside(e, ...EAVE.map(q => see(e, q))) * asp / 2, left = asp / 2 + shift + see(e, BACK)[0]   // the sun comes to rest between the margin of the text and the temple, below the last line
+    const last = Math.max(.05, Math.min(.27, (left - fit.m - .08) / 2, (ends(e, 150) - fit.low - .04) / 1.7)); sun = mix(sun, Math.min(sun, last), read)
+    x = mix(.5, (fit.m + last) / asp, temple.go(p)); y = temple.sy(p); y = mix(y, Math.max(y, fit.low + .04 + sun, ends(s, 150) - .7 * sun), read)   // it always touches the ground
+  }
+  if (hold) { sx = (2 * disc[0] - 1) * hold; sy = mix(sy, 2 * (.5 + rise * LENS - disc[1] - temple.rise(q) * disc[2]), hold) }
+  return { ...look, ...s, show: ['temple', 'brow', 'tip', 'gable', 'room', 'ground', ...(has.gods ? ['gods_gods', 'gods_bolt'] : [])], worn: 0, shift: [sx, sy], key: [temple.kx(p), temple.ky(p), temple.kz(p)], rim: [temple.rim(p), .15, temple.rimz(p)], mix: [temple.key(p), .13, temple.edge(p), .2], tone: [1.7, .6, 1], mid: [0, 2.5, 0], reach: 19, soft: .0016, room: [3.23, 8.33, 5.9], near: 1, far: 2500, floor: [.14, .3, mix(-flat * 40, flat * 1.1, grow), flat * 5], sun: [x, y + temple.drop(q), sun, 1], horizon: ends(s, mix(26, 150, grow)) - sy / 2, time, mouse }
+}
+
+// Hewlett Packard Enterprise and Oil and Natural Gas: a walk along a hall of columns. One of them is cracked, and amber light comes out of it
+const resting = matchMedia('(prefers-reduced-motion: reduce)').matches, has = {}, still = { ...look, show: [], eye: [0, 0, 5], at: [0, 0, 0], key: [0, 1, 1], rim: [0, 1, 0], mix: [0, 0, 0, 0], tone: [1, 1, 1] }   // has: the scenes that have arrived; still: plain paper in place of one that has not
+const hallView = (p, asp, time) => has.hall ? { ...has.hall(clock(p, 'hall'), asp), time, mouse } : { ...still, time, mouse }
+// After Soxton: one walk, without a cut. The camera swings round to the front of the temple while the sun slips behind it, the bronze doors open, and there it stands again. Up the steps, between the two middle columns, through the door, and the hall is on the other side
+const DOOR = { z: 7.05, past: 1.2, hinge: [1.09, 8.17] }   // z of the inner end of the passage (source/porch.py), how far the reader is beyond it when the hall's own clock starts, the line round which the leaves turn
+const soft = t => t * t * t * (t * (6 * t - 15) + 10), part = (u, a, b) => soft(clamp((u - a) / (b - a)))   // from 0 to 1 while u goes from a to b, without a jolt at either end
+const gone = (u, a, b) => { const t = clamp((u - a) / (b - a)); return (b - a) * t ** 4 * (t * t - 3 * t + 2.5) + Math.max(0, u - b) }   // the way covered at u by someone who sets off at a and reaches the speed 1 at b
+const hung = (side, a, shut = 0) => new Float32Array([Math.cos(a), 0, -Math.sin(a), 0, 0, 1, 0, 0, Math.sin(a), 0, Math.cos(a), 0, side * (DOOR.hinge[0] - .012 * shut), 0, DOOR.hinge[1], 1])
+// The gods in the gable. A place of the camera here is { eye, way: how far it looks to the right and up on one step forward, L: the lens, shift }, so that two of them can be blended
+const gaze = v => { const d = v.eye[2] - v.at[2]; return { eye: v.eye, way: [(v.at[0] - v.eye[0]) / d, (v.at[1] - v.eye[1]) / d], L: .5 / Math.tan(v.fov / 2), shift: v.shift } }, lens = L => 2 * Math.atan(.5 / L)
+const blend = (a, b, k) => k <= 0 ? a : k >= 1 ? b : { eye: a.eye.map((c, i) => mix(c, b.eye[i], k)), way: a.way.map((c, i) => mix(c, b.way[i], k)), L: a.L * (b.L / a.L) ** k, shift: a.shift.map((c, i) => mix(c, b.shift[i], k)) }
+const film = g => ({ eye: g.eye, at: [g.eye[0] + g.way[0] * 10, g.eye[1] + g.way[1] * 10, g.eye[2] - 10], fov: lens(g.L), shift: g.shift })
+const skyline = (g, reach, a = 0) => {   // how far down the ground ends that reaches so far round the temple. a: how far to the right of the line of sight, on one step forward
+  const [ex, ey, ez] = g.eye, w = Math.hypot(g.way[0], 1), e = Math.atan(g.way[1] / w), c = Math.cos(e), s = Math.sin(e), t = Math.atan(a * c), u = [g.way[0] / w, -1 / w], b = ex * (u[0] * Math.cos(t) - u[1] * Math.sin(t)) + ez * (u[1] * Math.cos(t) + u[0] * Math.sin(t)), D = Math.sqrt(b * b - ex * ex - ez * ez + reach * reach) - b, h = ey + .9
+  return .5 - g.shift[1] / 2 + g.L * (D * s * Math.cos(t) + h * c) / (D * c * Math.cos(t) - h * s)
+}
+const around = (at, d, az, el, shift = [0, 0]) => ({ eye: [at[0] - d * Math.sin(az) * Math.cos(el), at[1] - d * Math.sin(el), at[2] + d * Math.cos(az) * Math.cos(el)], way: [Math.tan(az), Math.tan(el) / Math.cos(az)], L: LENS, shift })   // d away from a point, to the left of it and below when az and el are positive
+const ROOF = { tip: [0, 9.98, 12], leaves: [[-6.48, 8.17, 11.95], [-6.65, 8.1, 11.95], [-6.75, 7.93, 11.95], [-6.77, 7.8, 11.95]], right: [6.86, 7.9, 12], slope: [[-6.62, 7.74, 12.1], [0, 9.35, 12.1]] }
+function perch(asp) {   // the resting place: the whole gable, as large as the words leave room for
+  const see = (g, q) => { const [x, y] = land(film(g), q, asp); return [(x - .5) * asp, y] }
+  if (fit.up) { const g = around([0, 5, 12], 15.3 * LENS / asp + 1, .1, -.027); g.shift = [0, -2 * (fit.low + .035 + .15 * asp - see(g, ROOF.tip)[1])]; return g }   // upright: the whole temple under the words, as wide as the screen, with room for the sun above its left slope
+  const far = 13.55 * Math.max(.9, 2 / asp), g = around([-.4, 8.2, 11.8], far, Math.asin(6.045 / far), .1745), x = asp / 2 - fit.m * .7 - see(g, ROOF.right)[0], gap = .05, [a, b] = ROOF.slope.map(q => see(g, q)), leaves = ROOF.leaves.map(q => see(g, q))
+  const down = fit.lines.flatMap(([r, d]) => { const X = (r - .5) * asp - x; return [X < a[0] ? -9 : d + gap - mix(a[1], b[1], (X - a[0]) / (b[0] - a[0])), ...leaves.map(([lx, ly]) => lx - X > gap ? -9 : d + Math.sqrt(gap * gap - Math.max(0, lx - X) ** 2) - ly)] })   // no part of the roof comes nearer to a line of text than the gap
+  g.shift = [2 * x / asp, -2 * clamp(Math.max(...down, fit.m - see(g, ROOF.tip)[1]), -.2, .2)]; return g
+}
+const HUSH = 1.012, NEAR = 1.18, SINK = 1.298, STEPS = 1.545   // the crane leaves the resting place, has reached the gods, begins to sink, and is on the old way up the steps
+function flight(p, asp) {   // from the far view to the gods and past them
+  const v = gaze(templeView(fit.up ? p - gone(p, .68, .8) : Math.min(1, p), asp, 0)), rest = perch(asp), come = part(p, .7, fit.up ? .95 : .985), k = part(p, HUSH, NEAR), pan = part(p, 1.06, 1.46), side = fit.up ? 1.5 : 1
+  const near = Math.max(8, 4.8 * LENS / asp), x = mix(-.8, .45, pan) * side, eye = [mix(-2.3, 1, pan), 8.5, 11.6 + near], gods = { eye, way: [(x - eye[0]) / near, (8.2 - eye[1]) / near], L: LENS, shift: [0, 0] }
+  return blend(blend(v, rest, come), gods, k)
+}
+const SHINE = { key: [-.75, .52, .46], rim: [.9, .1, .1], mix: [1.28, .1, .3, .12] }   // the light on the gods: from the upper left, almost along the wall
+const lerp = (a, b, k) => a.map((c, i) => mix(c, b[i], k))
+const sunbox = (p, v, g, asp) => {   // the part of the scene that the shadow picture covers: the nearer the reader, the smaller and finer. First the whole temple, then its front and what one sees behind it, then only the gods, and all of it again on the way down
+  const size = Math.hypot(g.eye[0], g.eye[1] - 7, g.eye[2] - 11.5) / g.L * .59 * Math.max(1, asp), k = ease(clamp((19 - size) / 10.8)), n = fit.up ? 0 : part(p, 1.1, 1.19), back = part(p, 1.3, 1.42)
+  return back < 1 ? { mid: lerp(lerp(lerp([0, 2.5, 0], [0, 5.8, 3.5], k), [0, 8, 11.5], n), [0, 2.5, 0], back), reach: lerp(lerp(lerp([19, 19], [14, 9.5], k), [5.4, 5.4], n), [19, 19], back), soft: v.soft * mix(1, mix(1.15, 1.45, n), k * (1 - back)) } : { mid: [0, 2.5, 0], reach: 19, soft: v.soft }
+}
+const REACHES = [.14, .3, 325, 350], wide = p => part(p, .74, .86)   // the ground, once the reader looks down on it: it ends in a clean line
+function godsView(p, asp, time) {   // the picture from the far view to the resting place. From there on the walk takes its light and its sun from here
+  const v = templeView(Math.min(1, p), asp, time), g = flight(p, asp), k = wide(p), t = part(p, .76, .97), [sx, sy, sr] = v.sun, o = p > 1 ? perch(asp) : g, end = (g, x) => skyline(g, mix(150, 340, k), (x - .5 - g.shift[0] / 2) * asp / g.L)
+  const seat = perch(asp), [ax, ay] = land(film(seat), ROOF.slope[0], asp), [bx, by] = land(film(seat), ROOF.slope[1], asp), roof = x => mix(ay, by, (x - ax) / (bx - ax)), h = part(p, .76, .93); let r = sr, x, y   // where the sun comes to rest
+  if (fit.up) { x = .3; const top = fit.low + .035; r = Math.min(.36 * asp, (roof(x) - top) / .85); y = top + r }   // it rises behind the left slope of the roof
+  else { const low = end(seat, .1); for (let i = 0; i < 4; i++) r = Math.min(sr, (low - roof((fit.m + r) / asp) - .025) / 1.7); x = (fit.m + r) / asp; y = end(o, x) - .7 * mix(sr, r, h) }   // low at the left, behind the corner of the roof and never above it
+  v.sun = [mix(sx, x, h), mix(sy, y, h), mix(sr, r, h), 1]
+  return { ...v, ...film(g), key: lerp(unit(v.key), unit(SHINE.key), t), rim: lerp(unit(v.rim), unit(SHINE.rim), t), mix: lerp(v.mix, SHINE.mix, t), bright: 1, horizon: end(g, v.sun[0]) + .004 * k, floor: lerp(v.floor, REACHES, k), ...sunbox(p, v, g, asp) }   // the sun is cut a hair below the edge of the ground, which covers it
+}
+function walk(p, asp, time) {   // the picture outside, and the one behind the door
+  const u = clamp((p - GODS - WALK) / (PART.hall[0] - GODS - WALK)), v = templeView(1, asp, time), pose = t => has.hall?.(t, asp, { pose: true }) || { eye: [-4.2, 1.3, 18], turn: 0, lens: 1.1, vx: .5, vy: .7, door: 4.2, pace: 12 }, h = pose(0)
+  const [x0, y0, z0] = v.eye, L0 = .5 / Math.tan(v.fov / 2), low0 = .5 + (v.at[1] - y0) / Math.hypot(v.at[0] - x0, v.at[2] - z0) * L0 - v.shift[1] / 2, down = part(p, SINK, STEPS)   // low: how far down the horizon lies; down: from the gods to the steps
+  // the way: straight in along the middle of the temple, ending with the place and the speed of the reader in the hall. The flight past the gods sinks into it
+  const zf = Math.hypot(x0, z0), z1 = DOOR.z - DOOR.past, last = h.pace / (PART.hall[1] - PART.hall[0]) * (PART.hall[0] - GODS - WALK), T = 1 - (.15 + .37) / 2
+  let slow = 3; for (let i = 0; i < 24; i++) slow = Math.log(1 + (zf - z1) * slow / last) / T   // the nearer the door, the slower the step, always in the same proportion: so the picture grows evenly
+  const deep = u => z1 + last / slow * (Math.exp(slow * (T - gone(u, .15, .37))) - 1), z = deep(u), t = clamp((z1 - z) / h.pace, -1), me = pose(t)   // t: the same on the hall's own clock, below 0 before its door. me: how the reader stands and looks there. He turns his head as he steps out
+  const y = mix(y0, me.eye[1], soft(clamp((18 - z) / 6.5))), L = L0 * (me.lens / L0) ** part(u, 0, .42), low = mix(low0, me.vy, part(u, 0, .9)), px = mix(.5 + v.shift[0] / 2, me.vx, part(u, .4, .85)) + Math.tan(me.turn) * L / asp
+  const joint = deep((STEPS - GODS - WALK) / (PART.hall[0] - GODS - WALK)), far = Math.max(0, z - joint), g = blend(flight(p, asp), { eye: [me.eye[0] + h.door, y, z - far + far / Math.hypot(1, far / 5)], way: [Math.tan(me.turn), 0], L, shift: [2 * px - 1, 2 * (.5 - low)] }, down), view = { ...film(g), time, mouse }, { eye, at } = view, G = godsView(p, asp, time)
+  // the sun is as far away as ever: it only seems to move because the reader does (while the temple hides it, it comes to stand on the horizon behind the door). Once one is through, it goes down
+  const seat = perch(asp), f = unit([...seat.way, -1]), [sx, sy, sr] = G.sun, X = (sx - .5 - seat.shift[0] / 2) * asp / L0, Y = (.5 - seat.shift[1] / 2 - sy) / L0, r = unit([-f[2], 0, f[0]]), w = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], d = f.map((c, i) => c + r[i] * X + w[i] * Y), behind = part(p, 1.38, 1.5), r1 = Math.max(v.sun[2] / L0, .095), ball = mix(sr / L0, r1, behind), az = mix(d[0] / -d[2], -.022, behind), el = mix(mix(d[1] / -d[2], .67 * r1, behind), -r1 - .05, part(u, .65, .97))
+  const [ox, oy] = land(view, [eye[0] + az * 1e5, eye[1] + el * 1e5, eye[2] - 1e5], asp), open = 1.5708 * part(u, .2, .62) * part(p, 1.445, STEPS), sun = [ox, oy, ball * g.L, p > 1.4 && open < .14 ? 0 : 1], horizon = skyline(g, mix(340, 150, down), (ox - .5 - g.shift[0] / 2) * asp / g.L * (1 - down)) + .004 * (1 - down)
+  const q = has.porch, lit = part(u, .34, .6)
+  Object.assign(v, view, { sun, horizon, near: down > 0 ? .05 : 1, bright: 1, show: down < 1 ? v.show : v.show.filter(n => !n.startsWith('gods_')), key: lerp(G.key, unit(v.key.map((c, i) => mix(c, [-.6, .42, .67][i], part(u, .1, .5)))), down), rim: lerp(G.rim, v.rim, down), mix: lerp(G.mix, v.mix, down), floor: lerp(G.floor, v.floor, down), ...sunbox(p, v, flight(p, asp), asp) })
+  const rest = part(u, 0, .24) - 1; if (q) { q.porch.model = q.joints.model = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, .03 * rest, .64 * rest, 1])   // the porch waits inside the dark room and moves to its place there, so that nothing appears all at once
+    for (const n of ['porch', 'joints', 'right', 'left', 'way']) q[n].ghost = true   // its light is worked out in the shader, nothing here has to throw a shadow
+    const shut = 1 - clamp(open / .1); q.right.model = hung(1, -open, shut); q.left.model = hung(-1, open, shut); v.show = [...v.show, ...['porch', 'joints', 'right', 'left'].map(n => q[n].name)]; v.door = { gate: [1.06, 4.2, DOOR.z, lit], beam: [-.12, .5, -.9], porch: [soft(clamp((15.8 - z) / 3.6)), lit, part(u, .02, .25), lit] } }
+  if (!q || !h.gap || open <= 0) return [v]
+  const back = h.eye[2] + DOOR.past - DOOR.z, inside = has.hall(t, asp, { all: true, front: back + DOOR.z, aside: 60 * (1 - part(u, .8, 1)), view: { ember: [mix(-3, .5, part(u, .82, 1)), 0] } }), move = q => [q[0] - h.door, q[1], q[2] + back]; v.gate = true; v.show.push(q.way.name)
+  const a = Math.atan(g.way[0]), co = Math.cos(a), si = Math.sin(a), edge = l => { const d = eye[2] - DOOR.z + .06, far = d * co + (l - eye[0]) * si; return far > .05 ? .5 + g.shift[0] / 2 + ((l - eye[0]) * co - d * si) * g.L / far / asp : l < eye[0] ? -9 : 9 }   // where the sides of the open door are on the screen
+  return [v, { ...inside, ...view, eye: move(eye), at: move(at), sun, horizon }, edge(-.9) < 0 && edge(.9) > 1]   // the last: is the open door by now larger than the screen, also in its width
+}
+function walkOn(p, asp, time, dt) {
+  const [v, next, through] = walk(p, asp, time); if (through) st.draw(next, dt); else st.draw(v, dt, next)
+}
+// The scenes between the hall of columns and the two-faced statue. All of them stand on the same sheet of paper: while one leaves, the next comes in behind it
+const AIR = .35, CHAIN = ['education', 'committees', 'poi', 'parachute'], layer = (n, p, asp, time) => { const t = clock(p, n); return t > -AIR && t < 1 + AIR && (has[n] ? { ...has[n](t, asp, { clear: fit.clear[n], pointer: aim[2] > .01 ? aim : null, time }), time, mouse } : { ...still, time, mouse }) }
+function chain(p, asp, time, dt) {
+  const seen = [clock(p, 'hall') < 1 + AIR && hallView(p, asp, time), ...CHAIN.map(n => layer(n, p, asp, time)), p > PART.parachute[1] + .02 && mouseView(p, asp, time)].filter(Boolean).slice(0, 2)
+  st.draw(seen[1] ? { ...seen[0], through: true } : seen[0] || { ...still, time, mouse }, dt, seen[1])
+}
+// MouseShare: the two-faced statue comes up from the ground. At the end the pointer pulls the amber paper over the whole picture, and it closes into the sun
+function mouseView(p, asp, time) {
+  if (!has.mouse) return { ...still, time, mouse }
+  const t = clock(p, 'mouse'), rise = 1 - out(clamp((p - PART.parachute[1] - (asp < 1 ? .055 : .02)) / (LAND + .02 - PART.parachute[1]))), pull = ease(clamp((p - PART.mouse[1]) / (PULL - PART.mouse[1]))), v = has.mouse(clamp(t), asp, pull)
+  v.shift = [v.shift[0], v.shift[1] - 2 * rise]; return { ...v, time, mouse }
+}
+const sunView = time => ({ ...still, sun: [fit.orb.x, fit.orb.y, fit.orb.r, 1], horizon: 2, time, mouse })
+function closing(p, asp, time, dt) {   // the whole paper is amber; from PULL to REACH red closes in on it until only the sun is left
+  const k = clamp((p - PULL) / (REACH - .03 - PULL)), u = ease(k), o = fit.orb, big = Math.hypot(asp, 1) * .52, r = big * (o.r / big) ** u, x = mix(.5, o.x, u), y = mix(.5, o.y, u), H = $.clientHeight
+  if (k < 1) { const v = has.mouse ? has.mouse.amber(has.mouse(1, asp, 1)) : still, [a, b] = v.shift || [0, 0]; st.draw({ ...still, disc: [x, y, r], time, mouse }, dt, { ...v, shift: [a, b - 1.7 * k * k], time }) } else st.draw(sunView(time), dt)
+  under.style.display = 'block'; under.style.clipPath = `circle(${r * H}px at ${x * 100}% ${y * H}px)`; under.style.opacity = 1 - clamp((p - REACH + .03) / .025)
+}
+// The ending: on the amber paper he rises once more, takes the headset off and looks at you
+function lastView(p, asp, time) {
+  if (!has.ending) return { ...still, time, mouse }
+  const v = has.ending(clamp((p - LAST[0]) / (LAST[1] - LAST[0])), asp, { free: fit.end, time, pointer: mouse.seen && !resting ? [mouse.hx + .5, mouse.hy + .5] : null }), rise = 1 - out(clamp((p - FULL) / (LAST[0] + .03 - FULL)))
+  v.shift = [v.shift[0], v.shift[1] - 2 * rise]; return { ...v, mouse }
+}
+// He reaches in from the right and the sun is his disc. The camera steps back until he stands there in full, then he lets go and the disc comes at the reader
+function athleteView(p, asp, time) {
+  const t = ease(clamp((p - TAKE) / (STAND - TAKE))), o = fit.orb, m = fit.man, rad = Math.PI / 180, rest = clamp((p - STAND) / (THROW - STAND)), az = (mix(25.9, 3, 1 - (1 - t) ** 3.4) - 9 * ease(rest)) * rad + turn[0] * .35 * t, el = mix(9.17, 1, t) * rad + turn[1] * .4 * t
+  const at = DISC.map((c, i) => mix(c, MAN[i], t)), near = WIDE * LENS / o.r, dist = near * (LENS / m.k / near) ** t, eye = [at[0] + dist * Math.sin(az) * Math.cos(el), at[1] + dist * Math.sin(el), at[2] + dist * Math.cos(az) * Math.cos(el)]
+  const v = { ...look, show: ['athlete', 'disc'], worn: 0, eye, at, shift: [mix(2 * o.x - 1, 2 * m.x - 1, t), mix(1 - 2 * o.y, 1 - 2 * m.y, t)], key: [-.75, .6, mix(.35, .03, t)], rim: [1, .25, -.3], fill: [-.2, -.1, .95, .44], mix: [1.7, .05, .9, .25], tone: [1.6, .9, 1], mid: [0, 4, 0], reach: 5.6, soft: .0022, near: .3, far: 200, time, mouse }
+  const right = unit([Math.cos(az), 0, -Math.sin(az)]), slide = 9 * (1 - ease(clamp((p - REACH) / (TAKE - .01 - REACH)))) ** 1.6; if (body.athlete) body.athlete.model = shifted(right.map(x => x * slide))
+  let c = DISC, n = FACING, fly = clamp((p - THROW) / (FULL - .02 - THROW)); const [hx, hy, hz] = land(v, DISC, asp), hr = WIDE * LENS / hz
+  if (fly > 0) {   // the flight is drawn on the screen: down out of his hand, round, and into the reader's face
+    const u = fly * fly * (1.6 - .6 * fly), full = Math.hypot(asp, 1) * .62, r = hr * (full / hr) ** u, z = WIDE * LENS / r, a = (1 - fly) ** 2, b = 2 * fly * (1 - fly), d = fly * fly, x = a * hx + b * (hx - .12 / asp) + d * .5, y = a * hy + b * .98 + d * .5
+    const f = unit(at.map((q, i) => q - eye[i])), rr = unit([-f[2], 0, f[0]]), up = [rr[1] * f[2] - rr[2] * f[1], rr[2] * f[0] - rr[0] * f[2], rr[0] * f[1] - rr[1] * f[0]], X = (x - .5 - v.shift[0] / 2) * asp * z / LENS, Y = -(y - .5 + v.shift[1] / 2) * z / LENS; c = eye.map((q, i) => q + f[i] * z + rr[i] * X + up[i] * Y)
+    const tip = Math.sin(Math.PI * Math.min(1, fly * 1.15)) * 1.05, w = ease(clamp(fly * 1.3)), to = unit(eye.map((q, i) => q - c[i])); n = unit(FACING.map((q, i) => mix(q, to[i], w) * Math.cos(tip) + up[i] * Math.sin(tip)))
+  }
+  if (body.disc) body.disc.model = carried(DISC, FACING, c, n)
+  const [bx, by, bz] = land(v, c, asp)   // from the sun to turned metal, and calmer again while it is small
+  v.ball = [bx, by, WIDE * LENS / bz, mix(1 - ease(clamp((p - TAKE) / .06)), .6 * (1 - ease(clamp(fly * 4))), ease(clamp((p - TAKE - .06) / .1)))];
+  v.bright = ease(clamp((fly - .8) / .2)); return v
+}
+const under = find('#under'), body = {}, shifted = d => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ...d, 1])
+function carried(from, a, to, b) {   // the turn that takes direction a to direction b, around the disc's own middle
+  const [x, y, z] = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], c = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], k = 1 / (1 + c), R = [x * x * k + c, y * x * k + z, z * x * k - y, x * y * k - z, y * y * k + c, z * y * k + x, x * z * k + y, y * z * k - x, z * z * k + c]
+  return new Float32Array([...R.slice(0, 3), 0, ...R.slice(3, 6), 0, ...R.slice(6), 0, ...[0, 1, 2].map(i => to[i] - R[i] * from[0] - R[3 + i] * from[1] - R[6 + i] * from[2]), 1])
+}
+
+function show(p, dt = 1 / 60, time = 0) {
+  if (lost || fit.up === null) return
+  const asp = $.clientWidth / $.clientHeight; under.style.opacity = 1; if (p < PART.mouse[0] || p >= REACH) under.style.display = 'none'
+  if (p < OPEN) {
+    const a = bustView(p, asp, time), [x, y, z] = land(a, EYE, asp), r = DOT / z * LENS
+    if (html.classList.contains('wait')) find('#dot').style.cssText = `left: ${x * 100}%; top: ${y * $.clientHeight}px; width: ${r * 2 * $.clientHeight}px; aspect-ratio: 1; transform: translate(-50%, -50%)`   // until he arrives, the centre of his eye waits in its place
+    if (p > IN) {   // the disc starts exactly on the eye's bright centre and grows until it covers the screen
+      const full = Math.hypot(asp, 1) * .56, now = r * (full / r) ** clamp((p - IN) / (OPEN - IN - .004)); a.disc = [x, y, now]; a.open = (now - r) * z / LENS * 1.1   // the dots around it move out of its way
+      st.draw(a, dt, templeView(p, asp, time, a.disc))
+    } else st.draw(a, dt)
+  } else if (p < WALK) st.draw(p < .7 ? templeView(p, asp, time) : godsView(p, asp, time), dt)
+  else if (p < PART.hall[0]) walkOn(p, asp, time, dt)
+  else if (p < LAND + .02) chain(p, asp, time, dt)
+  else if (p < PULL) st.draw(mouseView(p, asp, time), dt)
+  else if (p < REACH) closing(p, asp, time, dt)
+  else if (p >= FULL) st.draw(lastView(p, asp, time), dt)
+  else { const v = athleteView(Math.min(p, FULL), asp, time); if (!body.disc) v.sun = [...v.ball.slice(0, 3), p < THROW ? 1 : .99]; st.draw(v, dt) }   // if the athlete did not arrive, the sun makes his disc's way alone
+  html.classList.toggle('late', p >= FULL); html.classList.toggle('amber', p >= FULL - .03 || p > (PART.mouse[1] + PULL) / 2 && p < (PULL + REACH) / 2)
+}
+
+// The portrait in the opening is printed by the same rule as the statues, on the screen's own pixels but with finer dots
+const face = find('#me img'); const printed = () => {
+  const dpr = Math.min(devicePixelRatio || 1, 3), C = dpr >= 1.75 ? 2 : 1, n = Math.round(face.getBoundingClientRect().width * dpr / C) || 0, c = document.createElement('canvas'), t = document.createElement('canvas'), x = c.getContext('2d'), y = t.getContext('2d', { willReadFrequently: true }); if (!n) return
+  t.width = t.height = n; y.imageSmoothingQuality = 'high'; y.drawImage(face, 0, 0, n, n); const d = y.getImageData(0, 0, n, n).data; c.width = c.height = n * C
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const k = (j * n + i) * 4, L = d[k] / 255, A = d[k + 3] / 255; if (A < .3) continue; const a = (L >= .27 ? ((L - .27) / .73) ** 1.1 : (.27 - L) / .27 * .8) * Math.min(1, A / .6), v = n - 1 - j, u = i ^ v; let th = 0; for (let b = 0; b < 3; b++) th = th << 2 | (u >> b & 1) << 1 | v >> b & 1
+    let s = 0; for (let b = C - 1; b >= 0; b--) { const lo = (b / C) ** 2, hi = ((b + 1) / C) ** 2; if (a >= lo) { s = (a - lo) / (hi - lo) > (th + .5) / 64 ? b + 1 : b; break } } if (s) { x.fillStyle = L >= .27 ? '#e6daca' : '#4d0c0b'; const q = C - s >> 1; x.fillRect(i * C + q, j * C + q, s, s) } }
+  c.style.width = c.style.height = n * C / dpr + 'px'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', face.alt); return c }
+const portrait = () => { const was = find('#me canvas'); face.hidden = false; const c = printed(); if (c) { was?.remove(); face.hidden = true; face.after(c) } }; face.decode().then(portrait).catch(() => {}); let grain = devicePixelRatio; addEventListener('resize', () => { if (grain !== devicePixelRatio) { grain = devicePixelRatio; portrait() } })
+place()
+// The scroll only calls the words in or out; the clock finishes the slide, so they always come to rest either whole or gone
+const lines = [...document.querySelectorAll('[data-at]')].map(e => { const [a, b, i = 0] = e.dataset.at.split(' ').map(Number); return { e, a, b, i, at: a < 0 ? 0 : 1 } })
+function words(p, dt) {
+  for (const l of lines) {
+    const to = p < l.a ? 1 : p < l.b - (fit.up && l.b < 1 ? .02 : 0) ? 0 : -1   // on upright screens they leave a little sooner, before the figure grows over them
+    if (to !== l.to) { l.from = to * l.at < 0 ? to : l.at; l.to = to; l.t = -l.i * (to ? .025 : .06) }
+    if (l.at === to) continue
+    l.t += dt; const t = clamp(l.t / (to ? .28 : .7)); l.at = dt === Infinity || t >= 1 ? to : mix(l.from, to, to ? t * t * (2 - t) : out(t)); l.e.style.setProperty('--y', l.at.toFixed(4))
+  }
+}
+
+// The keyboard can reach a link whose words are not up yet: go to where they are
+addEventListener('focusin', e => requestAnimationFrame(() => { const l = lines.find(l => l.e.contains(e.target)); if (l && !plain && (p < l.a || p >= l.b)) glide ? glide.to(l.a, l.b) : scrollTo(0, clamp(l.a + .05, 0, l.b - .02) / END * full()) }))
+let glide = null
+
+const full = () => Math.max(1, document.body.scrollHeight - $.clientHeight), where = () => clamp((visualViewport?.scale > 1.01 ? visualViewport.pageTop - visualViewport.offsetTop : scrollY) / full()) * END, fixed = new URLSearchParams(location.search).get('at')   // ?at=0.36 draws one point of the scroll and stays there
+measure(true); document.fonts.ready.then(() => measure(true))
+let p = where(), last = 0, born = 0, awake = 0; const wake = () => { awake = performance.now() + 2600 }
+words(p, Infinity)
+let him; const json = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(Error(r.status + ' ' + u)))
+const bring = (n, files, kind) => Promise.all([import(`./scenes/${n}.js`), ...files.map(f => loadAside(`data/${f}.bin`))]).then(([{ scene }, ...m]) => { if (kind) st.warm(kind); has[n] = scene(st, Object.fromEntries(files.map((f, i) => [f, st.add(m[i])])), colors) })
+const STOCK = [   // where each file is needed first, what to do with it, and up to where it is needed
+  [.08, () => loadAside('data/gear.bin').then(m => { Object.assign(gear, st.add(m, 'hero_')) }), OPEN],
+  [.55, () => loadAside('data/temple.bin?4').then(m => { const q = st.add(m); q.brow.ghost = q.tip.ghost = q.ground.ghost = true }), PART.hall[0]],
+  [.56, () => loadAside('data/gods.bin?2').then(m => { has.gods = st.add(m, 'gods_'); has.gods.bolt.ghost = true }), PART.hall[0]],
+  [TAKE, () => loadAside('data/athlete.bin?3').then(m => { Object.assign(body, st.add(m)) }), FULL],
+  [WALK, () => Promise.all([loadAside('data/hall.bin'), import('./scenes/hall.js')]).then(([m, { hall }]) => { const q = st.add(m, 'hall_'); st.warm('HALL'); has.hall = (t, asp, o) => hall(t, asp, { ...q, ...has.women }, colors, { words: fit.hall, first: fit.hpe, ...o }); unseen.push(1.24 + GODS) }), PART.education[0]],
+  [WALK, () => loadAside('data/women.bin?2').then(m => { has.women = st.add(m, 'maid_') }), PART.education[0]],
+  [WALK - .01, () => loadAside('data/porch.bin').then(m => { has.porch = st.add(m, 'porch_'); st.warm('DOOR'); unseen.push(1.24 + GODS) }), PART.hall[0]],
+  [PART.education[0] - AIR * (PART.education[1] - PART.education[0]), () => bring('education', ["edu"], 'EDU'), inside('education', 1 + AIR)],
+  [PART.committees[0] - AIR * (PART.committees[1] - PART.committees[0]), () => bring('committees', ["com_athena"], 'VOTE'), inside('committees', 1 + AIR)],
+  [PART.poi[0] - AIR * (PART.poi[1] - PART.poi[0]), () => bring('poi', ["colosseum"], 'RUIN'), inside('poi', 1 + AIR)],
+  [PART.parachute[0] - AIR * (PART.parachute[1] - PART.parachute[0]), () => bring('parachute', ["horse", "hand"], 'HERD'), inside('parachute', 1 + AIR)],
+  [PART.parachute[1], () => Promise.all([loadAside('data/mouseshare.bin'), import('./scenes/mouseshare.js')]).then(([m, { picture, snap, amber }]) => { const q = st.add(m); has.mouse = Object.assign((t, asp, pull) => snap(picture(t, asp, q, {}, pull), st.info(), under), { amber }) }), REACH],
+  [THROW, () => Promise.all([loadAside('data/loose.bin'), import('./scenes/ending.js?2'), json('data/loose.json'), loadAside('data/socrates.bin?4')]).then(([m, { ending }, info, he]) => { st.warm('GAZE'); him = st.add(he); has.ending = ending(st, { socrates: him, loose: Object.assign(st.add(m), { info }) }) }), END]], NEED = [...STOCK]
+const unseen = []   // moments to draw once, unseen, before anyone gets there
+const FRESH = [], lane = async () => { while (STOCK.length) { const here = where(), far = ([a]) => a > here - .3 ? a : 9 - a; STOCK.sort((a, b) => far(a) - far(b)); const item = STOCK.shift(); try { await item[1](); FRESH.push(...[.02, .15, .3].map(d => Math.min(END, item[0] + d))) } catch (e) { plain || console.warn(e) } item.here = true; wake() } }
+const loaded = loadMesh(Math.min(screen.width, screen.height) < 700 ? 'data/man_s.bin' : 'data/man.bin').then(m => { st.add(m, 'hero_'); html.classList.remove('wait'); wake() }).catch(e => plain || give(e)).then(() => Promise.all([lane(), lane()]))   // he comes first; without the temple or the athlete there is still the sun
+Object.assign(window, { seek: (p, dt, time, g = 0) => { scrollTo(0, p / END * full()); gather = g; words(p, dt ?? Infinity); show(p, dt, time) }, words, info: st.info })
+Promise.all([loaded, document.fonts.ready]).then(() => { if (fixed !== null) seek(+fixed); window.ready = true })
+window.rest = REST.map(r => r[0])
+if (fixed === null) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let spot = p, tall = $.clientHeight, calm = 0
+  if (!still && createGlide) glide = createGlide({ signal: hands.signal, stops: REST.map(r => r[0]), times: REST.slice(1).map(r => r[1]), where, wake, ready: () => born > 0,
+    go: p => { const y = Math.round(p / END * full()); scrollTo(0, y); return clamp(y / full()) * END },
+    gap: (p, d) => Math.min(...NEED.filter(n => !n.here && (d > 0 ? n[0] > p : n[2] < p)).map(n => d > 0 ? n[0] - p : p - n[2])) })
+  for (const e of ['scroll', 'resize', 'pointermove']) addEventListener(e, wake, { passive: true }); document.addEventListener('visibilitychange', wake); addEventListener('scroll', () => { spot = where(); calm = performance.now() + 400 }, { passive: true })
+  addEventListener('resize', () => { if ($.clientHeight !== tall) { tall = $.clientHeight; glide ? glide.keep() : scrollTo(0, spot / END * full()) } measure() })   // a taller or lower window keeps its place in the story
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return   // a finger scrolls; it does not point
+    const now = performance.now(), d = Math.max(8, now - mouse.seen), first = now - mouse.seen > 400, v = (a, b) => first ? 0 : clamp((a - b) / d * 16, -60, 60)
+    mouse.vx = v(e.clientX, mouse.x); mouse.vy = v(e.clientY, mouse.y); mouse.x = e.clientX; mouse.y = e.clientY; mouse.seen = now; mouse.on = still ? 0 : 1; mouse.hx = e.clientX / $.clientWidth - .5; mouse.hy = e.clientY / $.clientHeight - .5
+  })
+  requestAnimationFrame(function tick(now) {
+    if (plain) return; requestAnimationFrame(tick); if (!last) { last = now; wake() } if (!born && st.meshes.length) { born = now; wake() }
+    if (FRESH.length && born && now - born > 1700 && now > calm && p === where() && !glide?.busy) { calm = now + 60; show(FRESH.shift(), 0); show(p, 0, still ? 0 : now / 1000); last = now; return }
+    if (now > awake || !$.clientWidth || !$.clientHeight) { last = now; return }   // nothing has moved for a while: rest
+    const dt = clamp((now - last) / 1000, 0, .05), slow = k => still ? 1 : 1 - Math.exp(-dt * k), led = glide ? glide.step(p, dt, now) : null, to = led ?? where(); last = now; if (fit.up === null) measure(true)
+    if (led !== null) { wake(); p = led } else if (Math.abs(to - p) > 1e-5) { wake(); p += (to - p) * slow(6) } else p = to
+    settle(slow(9)); turn[0] += ((still ? 0 : -mouse.hx * 2 * TURN[0]) - turn[0]) * slow(4); turn[1] += ((still ? 0 : mouse.hy * 2 * TURN[1]) - turn[1]) * slow(4); for (const [i, v] of [mouse.hx + .5, mouse.hy + .5, !still && mouse.seen ? 1 : 0].entries()) aim[i] += (v - aim[i]) * slow(i < 2 ? 5 : 2)
+    gather = still ? 0 : (1 - clamp((now - born) / 1500)) ** 2 * (1 - clamp(p / .12)); mouse.on *= Math.exp(-dt * 9); mouse.vx *= .85; mouse.vy *= .85
+    if (unseen.length && now - born > 1600 && (Math.abs(to - p) < 1e-4 && !glide?.busy || p > WALK - .4)) show(unseen.shift(), 0, now / 1000)
+    words(p, still ? Infinity : dt); show(p, dt, still ? 0 : now / 1000)
+  })
+}
+</script>
+<script src="../assets/js/count.js" defer></script>

@@ -47,7 +47,7 @@
         var card = a.closest('.award, .cat-item, .project, li');
         var title = card && card.querySelector('.award-title, .cat-name, h3');
         return ['project_click', {
-          project: (title || a).textContent.trim() || repo, // the same name in every version of the site
+          project: a.getAttribute('data-project') || (title || a).textContent.trim() || repo, // the same name in every version of the site
           repo: repo,
           location: where,
         }];
