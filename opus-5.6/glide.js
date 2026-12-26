@@ -19,8 +19,8 @@ export function createGlide({ stops, times, where, go, wake, ready, gap, signal 
   function push(d) {   // a clear new turn of the wheel, swipe or key
     if (!ready()) { early = d; wake(); return }
     if (!leg) { const s = next(at, d); if (s !== undefined) start(s); return }
-    if (d !== leg.d) { const s = next(at, d, -.004); if (s !== undefined) start(s) }   // back again
-    else if (Math.abs(leg.goal - at) < .05 * Math.abs(leg.goal - leg.from) && leg.t > .5 * leg.T) { const s = next(leg.goal, d); if (s !== undefined) start(s) }   // it looks as if it had stopped
+    if (Math.abs(leg.goal - at) < .05 * Math.abs(leg.goal - leg.from) && leg.t > .5 * leg.T) { const s = next(leg.goal, d); if (s !== undefined) start(s) }   // it looks as if it had stopped: from there, on or back
+    else if (d !== leg.d) { const s = next(at, d, -.004); if (s !== undefined) start(s) }   // back again
     else if (leg.t > .9) leg.want = 1.7   // someone is in a hurry
   }
 
@@ -59,12 +59,12 @@ export function createGlide({ stops, times, where, go, wake, ready, gap, signal 
     keep() { if (!leg) at = go(at); set = scrollY },   // the window has changed its size: the same place in the story
     // Once a frame, with the place that the picture shows. The new place while the page plays, or null while it is at rest or somebody else moves it
     step(p, dt, now) {
-      if (visualViewport?.scale > 1.01) { leg = null; sent = []; freed = now; set = scrollY; at = p; speed = 0; return null }   // someone looks closer: hands off
+      if (visualViewport?.scale > 1.01) { leg = null; sent = []; from = null; freed = now; set = scrollY; at = p; speed = 0; return null }   // someone looks closer: hands off, and afterwards back to the scene that was being read
       if (![set, ...sent].some(y => Math.abs(scrollY - y) <= 2)) { if (!freed) from = at; leg = null; sent = []; freed = now; set = scrollY }   // that was not us. Safari on a phone may still name a place where the page was a frame or two ago, so the last places that this put the page to are ours as well
       if (!leg) {
         if (sent.length && now - rested > 600) sent = []
         speed = dt ? (p - at) / dt : 0; at = p; if (early && ready()) { push(early); early = 0 }
-        else if (freed && now - freed > 700 && ready()) { freed = 0; const q = where(), goal = Math.abs(near(q) - q) < .01 ? near(q) : (q > from ? stops.find(s => s > q) : stops.findLast(s => s < q)) ?? near(q); if (Math.abs(goal - p) > .002) start(goal) }   // on in the direction in which it was moved: a link or the browser's own search leaves the page where a scene begins, before its place of rest
+        else if (freed && now - freed > 700 && ready()) { freed = 0; const q = where(), goal = from === null || Math.abs(near(q) - q) < .01 ? near(q) : (q > from ? stops.find(s => s > q) : stops.findLast(s => s < q)) ?? near(q); if (Math.abs(goal - p) > .002) start(goal) }   // on in the direction in which it was moved: a link or the browser's own search leaves the page where a scene begins, before its place of rest
         if (!leg) return null
       }
       const l = leg, room = gap(at, l.d); l.rate += ((room < .03 + Math.abs(speed) * .3 ? 0 : l.want) - l.rate) * (1 - Math.exp(-dt * 7)); if (l.rate < .001) l.rate = 0

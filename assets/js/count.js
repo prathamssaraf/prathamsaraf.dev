@@ -1,4 +1,4 @@
-// Counts visits for every version of the site: Google Analytics, PostHog, and
+// Counts visits for all three versions of the site: Google Analytics, PostHog, and
 // track.js for what visitors do. Only on the real address, so previews on a local
 // server don't count. Own visits: open the site once with ?notrack=1 (?notrack=0 undoes it).
 (function () {
